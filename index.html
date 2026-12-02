@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#167a58">
+  <title>حساب‌یار | حسابداری مکالمه‌ای</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#167a58;--green2:#e8f5ef;--ink:#172b24;--muted:#718078;--line:#e6eee9;--bg:#f5f8f6;--red:#c94c4c;--orange:#b7791f;--shadow:0 12px 34px rgba(22,70,48,.07)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+    .app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:#fff;border-left:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow-y:auto}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;padding:4px 8px 20px}.brandmark{width:38px;height:38px;background:var(--green);color:white;border-radius:13px;display:grid;place-items:center;font-size:21px}
+    .nav{display:grid;gap:6px}.nav button{background:transparent;color:#53645b;text-align:right;padding:11px 13px;border-radius:12px;font-weight:600}.nav button.active,.nav button:hover{background:var(--green2);color:var(--green)}.side-note{margin-top:18px;background:#f5faf7;border:1px solid var(--line);padding:13px;border-radius:14px;color:var(--muted);font-size:12px;line-height:1.9}
+    main{min-width:0}.topbar{min-height:74px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 28px;position:sticky;top:0;z-index:5;flex-wrap:wrap}.topbar strong{font-size:17px}.userpill{background:#f2f7f4;padding:8px 13px;border-radius:30px;font-size:13px;color:var(--green)}
+    .content{max-width:1250px;margin:auto;padding:28px}.page{display:none}.page.active{display:block}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;flex-wrap:wrap}.pagehead h1{font-size:24px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px}.btn{padding:11px 17px;border-radius:12px;font-weight:700;background:var(--green);color:#fff}.btn.secondary{background:#eef5f1;color:var(--green)}.btn.outline{background:#fff;border:1px solid var(--line);color:#53645b}.btn.danger{background:#fff0f0;color:var(--red)}.btn.small{padding:7px 11px;font-size:12px}.btn:disabled{opacity:.5;cursor:not-allowed}
+    .grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:var(--shadow)}.statlabel{color:var(--muted);font-size:13px}.statvalue{font-size:22px;font-weight:800;margin:9px 0 2px;overflow-wrap:anywhere}.statfoot{font-size:11px;color:var(--muted)}.green{color:var(--green)}.red{color:var(--red)}.warn-txt{color:var(--orange)}
+    .two{grid-template-columns:1.2fr .8fr}.section-title{font-size:16px;font-weight:800;margin:0 0 15px}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick button{background:#f7faf8;border:1px solid var(--line);border-radius:14px;padding:17px;text-align:right;color:var(--ink);font-weight:700}.quick button span{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:5px}
+    .chat-shell{max-width:850px;margin:auto}.chat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}.chat-window{background:#eaf1ed;border:1px solid #dfe9e2;border-radius:20px;padding:18px;min-height:390px;max-height:58vh;overflow:auto;background-image:radial-gradient(#d5e4da .7px,transparent .7px);background-size:16px 16px}.bubble{max-width:82%;padding:12px 15px;border-radius:16px;margin:9px 0;line-height:1.9;font-size:14px;box-shadow:0 2px 6px #00000008;white-space:pre-line}.bubble.bot{background:#fff;border-top-right-radius:4px;margin-left:auto}.bubble.user{background:#d9f4df;border-top-left-radius:4px;margin-right:auto}.bubble .time{font-size:10px;color:#8a9990;display:block;margin-top:4px}.answer-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}.answer-card label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field{width:100%;border:1px solid #dce7e0;border-radius:11px;padding:11px 12px;background:#fff;outline:none}.field:focus{border-color:var(--green);box-shadow:0 0 0 3px #167a5815}.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.choice{background:#f1f7f3;color:#23694f;border:1px solid #dcebe1;border-radius:11px;padding:10px 14px;font-weight:700}.choice:hover{background:#dff1e6}.chat-input{display:flex;gap:9px;margin-top:12px}.chat-input input{flex:1}
+    .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px;align-items:center}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:#fff}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}th{background:#f7faf8;color:#63736a;font-weight:700}tr:last-child td{border-bottom:0}.tag{padding:4px 9px;border-radius:20px;background:#e8f5ef;color:var(--green);font-size:11px;white-space:nowrap;display:inline-block}.tag.warn{background:#fff5df;color:#9b6b16}.tag.bad{background:#fff0f0;color:var(--red)}.tag.lock{background:#eef1f6;color:#374151}
+    .modalback{position:fixed;inset:0;background:#10251c88;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modalback.show{display:flex}.modal{width:min(580px,100%);background:#fff;border-radius:20px;padding:22px;max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modalhead h3{margin:0}.x{background:#f1f4f2;border-radius:9px;padding:6px 10px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgroup{margin-bottom:12px}.formgroup.full{grid-column:1/-1}.formgroup label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px;flex-wrap:wrap}
+    .balancebox{background:#f1f8f4;border-radius:15px;padding:16px;margin:12px 0}.balancebox strong{font-size:20px}.muted{color:var(--muted)}.empty{text-align:center;padding:34px;color:var(--muted)}.hidden{display:none!important}.hint{font-size:11px;color:var(--muted);line-height:1.85}.print-area{display:none}
+    .guide-box{background:#f7fbf9;border:1px dashed #b8d6c7;border-radius:16px;padding:14px 16px;margin-top:22px}.guide-box h4{margin:0 0 8px;font-size:14px;color:var(--green)}.guide-box ul{margin:0;padding-right:18px;font-size:12px;color:#485850;line-height:1.95}
+    .unit-row{display:flex;gap:8px;align-items:center}.unit-row .field{flex:1}.unit-sel{width:auto;min-width:96px;background:#f2f7f4;font-weight:700;color:var(--green)}
+    .act-item{padding:11px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .act-code{font-family:monospace;background:#eef5f1;color:var(--green);padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700}
+    @media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:10px 12px;border-left:0;border-bottom:1px solid var(--line)}.brand{padding:4px 5px 10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 12px}.topbar{padding:10px 16px}.content{padding:18px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+    @media(max-width:520px){.content{padding:13px}.stats{gap:9px}.card{padding:14px}.statvalue{font-size:18px}.pagehead h1{font-size:20px}.pagehead{align-items:flex-start;flex-direction:column}.quick{grid-template-columns:1fr 1fr}.bubble{max-width:94%}.formgrid,.fieldrow{grid-template-columns:1fr}.topbar{padding:9px 12px}}
+    html,body{width:100%;max-width:100%;overflow-x:hidden}.app,main,.content{min-width:0;width:100%}.modalback{overflow-y:auto;align-items:center}.modal{max-width:calc(100vw - 24px);min-width:0;overflow-wrap:anywhere}
+    .auth-screen{position:fixed;inset:0;z-index:100;background:linear-gradient(145deg,#0e684b,#1b8b68);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}.auth-box{width:min(440px,100%);background:#fff;border-radius:24px;padding:24px;box-shadow:0 24px 70px #003b2860}.auth-logo{width:58px;height:58px;border-radius:18px;background:var(--green);color:white;display:grid;place-items:center;font-size:28px;margin:0 auto 12px}.auth-box h1{text-align:center;margin:0 0 6px;font-size:23px}.auth-box .sub{text-align:center;margin-bottom:22px}.auth-box .formgroup{margin:12px 0}.auth-box .btn{width:100%;padding:13px}.auth-error{color:var(--red);font-size:12px;min-height:20px;margin-top:8px}.auth-foot{text-align:center;color:var(--muted);font-size:11px;margin-top:14px;line-height:1.8}.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.top-actions button{font-size:12px}
+    .debt-section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;margin:0 0 18px;box-shadow:var(--shadow)}.debt-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.debt-heading h2{margin:0 0 4px;font-size:19px}.debt-heading p{margin:0;color:var(--muted);font-size:12px}.debt-total{background:#fff3f1;border:1px solid #f6dfda;border-radius:14px;padding:10px 15px;min-width:190px}.debt-total span{display:block;color:#9c6257;font-size:11px}.debt-total strong{display:block;color:#b5443d;font-size:20px;margin-top:3px}.payable-total{background:#fff8e9;border-color:#f3e7c7}.payable-total span{color:#98732f}.payable-total strong{color:#a36d12}@media(max-width:600px){.debt-section{padding:12px}.debt-heading{align-items:stretch;flex-direction:column}.debt-total{min-width:0}.debt-heading h2{font-size:17px}}
+    @media print{body{background:#fff}.sidebar,.topbar,.no-print,.guide-box{display:none!important}.app{display:block}.content{padding:0}.page{display:none!important}#invoicePrint{display:block!important}.print-area{display:block}}
+    .invoice-filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.invoice-filters .field{min-width:165px;max-width:250px}
+    @media(max-width:640px){.invoice-filters{display:grid;grid-template-columns:1fr}.invoice-filters .field{max-width:none;width:100%}#reports .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<div class="auth-screen" id="authScreen">
+  <div class="auth-box">
+    <div class="auth-logo">✓</div><h1>ورود به حساب‌یار</h1><div class="sub">ورود حساب مادر یا حساب زیرمجموعه</div>
+    <form id="loginForm" onsubmit="doLogin(event)">
+      <div class="formgroup"><label>ایمیل حساب مادر یا نام کاربری</label><input class="field" id="loginUser" type="text" autocomplete="username" placeholder="ایمیل مادر یا نام کاربری زیرمجموعه" required></div>
+      <div class="formgroup"><label>رمز عبور</label><input class="field" id="loginPass" type="password" autocomplete="current-password" placeholder="حداقل ۶ کاراکتر" minlength="6" required></div>
+      <button class="btn" type="submit">ورود</button>
+      <div class="auth-error" id="loginError"></div>
+    </form>
+    <div class="auth-foot">حساب مادر با ایمیل و رمز اصلی وارد می‌شود. حساب‌های زیرمجموعه با نام کاربری و رمزی که مدیر تعیین کرده وارد می‌شوند. فعالیت‌های کاربران در سرور ذخیره شده و با به‌روزرسانی فایل از بین نمی‌روند.</div>
+  </div>
+</div>
+
+<div class="app" id="mainApp" style="display:none">
+  <aside class="sidebar">
+    <div class="brand"><div class="brandmark">✓</div> حساب‌یار</div>
+    <nav class="nav">
+      <button class="active" data-page="dashboard">نمای کلی</button>
+      <button data-page="chat">دستیار هوشمند</button>
+      <button data-page="customers">طرف‌حساب‌ها</button>
+      <button data-page="debts">بدهکاری‌ها و طلبکاری‌ها</button>
+      <button data-page="cash">صندوق و بانک</button>
+      <button data-page="invoices">فاکتورها</button>
+      <button data-page="personal">مالی شخصی</button>
+      <button data-page="reports">بیلان مالی</button>
+      <button data-page="advanced" class="mode-advanced" style="display:none">حسابداری پیشرفته</button>
+      <button data-page="panels">پنل‌های زیرمجموعه</button>
+    </nav>
+    <div class="side-note">
+      حساب‌یار · متصل به Supabase<br>
+      واحد نمایش فعلی: <b id="sideUnitBadge">تومان</b><br>
+      تمامی فعالیت‌ها با کد یکتا در پنل ذخیره می‌شوند.
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <strong id="topTitle">نمای کلی</strong>
+      <div class="top-actions">
+        <select id="globalDisplayUnit" class="field unit-sel" style="padding:6px 10px;font-size:12px" onchange="setDisplayUnit(this.value)" title="واحد نمایش مبالغ در کل سامانه">
+          <option value="toman">نمایش: تومان</option>
+          <option value="rial">نمایش: ریال</option>
+        </select>
+        <span class="userpill" id="userPill">پنل مادر · مدیر</span>
+        <button class="btn outline small" onclick="changeMyPassword()">تغییر رمز</button>
+        <button class="btn danger small" onclick="logout()">خروج</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- نمای کلی -->
+      <section class="page active" id="dashboard">
+        <div class="pagehead">
+          <div><h1>سلام، خوش آمدید 👋</h1><div class="sub">وضعیت مالی و فعالیت‌های ثبت‌شده در پنل شما</div></div>
+          <div class="toolbar" style="margin-bottom:0">
+            <button class="btn secondary" onclick="openActivityLogModal()">📜 پنل کامل فعالیت‌ها و جست‌وجوی کد</button>
+            <button class="btn" onclick="showPage('chat')">＋ ثبت عملیات جدید</button>
+          </div>
+        </div>
+        <div class="grid stats">
+          <div class="card"><div class="statlabel">موجودی کل صندوق و بانک</div><div class="statvalue green" id="statCash">۰</div><div class="statfoot">موجودی قابل دسترس</div></div>
+          <div class="card"><div class="statlabel">فروش ثبت‌شده</div><div class="statvalue" id="statSales">۰</div><div class="statfoot">مجموع فاکتورهای فروش</div></div>
+          <div class="card"><div class="statlabel">مطالبات از مشتریان</div><div class="statvalue" id="statReceivable">۰</div><div class="statfoot">مانده پرداخت‌نشده</div></div>
+          <div class="card"><div class="statlabel">بدهی به تأمین‌کنندگان</div><div class="statvalue" id="statPayable">۰</div><div class="statfoot">مانده پرداخت‌نشده</div></div>
+        </div>
+        <div class="grid two">
+          <div class="card"><h3 class="section-title">شروع سریع</h3><div class="quick">
+            <button onclick="startFlow('invoice')">🧾 ثبت فاکتور <span>خرید یا فروش با ثبت نهایی رمزدار</span></button>
+            <button onclick="startFlow('expense')">💸 ثبت هزینه <span>اجاره، حقوق و ...</span></button>
+            <button onclick="startFlow('receive')">📥 دریافت از مشتری <span>واریز به صندوق یا بانک</span></button>
+            <button onclick="startFlow('pay')">📤 پرداخت به فروشنده <span>ثبت پرداخت بدهی</span></button>
+          </div></div>
+          <div class="card">
+            <h3 class="section-title">مانده صندوق و بانک</h3>
+            <div class="balancebox"><div class="muted">موجودی فعلی کل</div><strong id="cashHero">۰ تومان</strong></div>
+            <button class="btn secondary" onclick="openCashModal()">＋ اصلاح / شارژ موجودی</button>
+            <p class="hint">هنگام ورود یا ویرایش مبلغ، می‌توانید واحد را روی «تومان» یا «ریال» بگذارید و از منوی بالای صفحه نوع نمایش را تغییر دهید.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+            <h3 class="section-title" style="margin:0">آخرین فعالیت‌ها (دارای کد پیگیری)</h3>
+            <input id="activityQuickSearch" class="field" style="max-width:260px;padding:8px 11px;font-size:12px" placeholder="جست‌وجوی کد فعالیت یا شرح..." oninput="renderDashboard()">
+          </div>
+          <div id="recentActivity" class="empty">هنوز فعالیتی ثبت نشده است.</div>
+        </div>
+        <div class="guide-box">
+          <h4>راهنمای بخش نمای کلی</h4>
+          <ul>
+            <li><b>حفظ فعالیت‌ها پس از تعویض فایل:</b> تمام داده‌های هر حساب در جدول <code>user_workspaces</code> در Supabase ذخیره می‌شوند؛ بنابراین با جایگزین کردن فایل HTML، فعالیت‌های قبلی کاربران در پنلشان باقی می‌ماند.</li>
+            <li><b>کد فعالیت و جست‌وجو:</b> هر عملیات و رسید جدید یک کد یکتا (مثل <code>ACT-1001</code>) می‌گیرد که می‌توانید آن را کپی یا جست‌وجو کنید.</li>
+            <li><b>تغییر واحد نمایش:</b> از منوی بالای صفحه می‌توانید کل مبالغ گزارش‌ها و جداول را بین <b>تومان</b> و <b>ریال</b> جابه‌جا کنید.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- دستیار هوشمند -->
+      <section class="page" id="chat">
+        <div class="chat-shell">
+          <div class="chat-top">
+            <div><h1 style="font-size:22px;margin:0">دستیار حسابداری</h1><div class="sub">فقط بگویید چه اتفاقی افتاده؛ با کد فعالیت و انتخاب واحد تومان/ریال ثبت می‌شود</div></div>
+            <button class="btn outline small" onclick="resetChat()">شروع مجدد</button>
+          </div>
+          <div class="chat-window" id="chatWindow"></div>
+          <div id="answerArea"></div>
+          <div class="chat-input">
+            <input id="freeText" class="field" placeholder="مثلاً از امیر ۵۰۰ هزار تومان گرفتم..." onkeydown="if(event.key==='Enter')parseFreeText()">
+            <button class="btn" onclick="parseFreeText()">ارسال</button>
+          </div>
+          <p class="hint">می‌توانید پاسخ را تایپ کنید یا از گزینه‌ها استفاده کنید. در ورود مبالغ، واحد تومان یا ریال را انتخاب کنید.</p>
+          <div class="guide-box">
+            <h4>راهنمای دستیار هوشمند</h4>
+            <ul>
+              <li>جملات طبیعی مثل «از امیر ۵۰۰ هزار تومان گرفتم» یا «۲ میلیون به سارا نسیه فروختم» را بنویسید تا جریان ثبت را شروع کند.</li>
+              <li>در پرسش‌های گزارشی مثل «موجودی صندوق چقدره؟» یا «سود این ماه چقدره؟»، پاسخ بر اساس واحد نمایش انتخاب‌شده در بالای صفحه نشان داده می‌شود.</li>
+              <li>برای انصراف در هر مرحله کافی است «لغو» بنویسید یا دکمه «شروع مجدد» را بزنید.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- طرف‌حساب‌ها -->
+      <section class="page" id="customers">
+        <div class="pagehead">
+          <div><h1>طرف‌حساب‌ها</h1><div class="sub">مشتری‌ها و تأمین‌کنندگان، ویرایش کامل مشخصات و مبالغ و چاپ رسید کددار</div></div>
+          <div class="toolbar" style="margin-bottom:0">
+            <button class="btn secondary" onclick="openImportModal()">ورود گروهی لیست</button>
+            <button class="btn" onclick="openPartyModal()">＋ طرف‌حساب جدید</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input id="partySearch" class="field" style="max-width:320px" placeholder="جست‌وجوی نام یا تلفن..." oninput="renderParties()">
+          <select id="partyFilter" class="field" style="max-width:180px" onchange="renderParties()">
+            <option value="all">همه</option>
+            <option value="customer">مشتری</option>
+            <option value="supplier">تأمین‌کننده</option>
+            <option value="both">هر دو</option>
+          </select>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>نام</th><th>نوع</th><th>تلفن</th><th>مبلغ کل توافق</th><th>پرداخت‌شده</th><th>مانده</th><th>عملیات</th></tr></thead>
+            <tbody id="partyRows"></tbody>
+          </table>
+        </div>
+        <div class="guide-box">
+          <h4>راهنمای طرف‌حساب‌ها</h4>
+          <ul>
+            <li>با دکمه <b>ویرایش مشخصات و مبالغ</b> می‌توانید نام، نوع، تلفن، مبلغ کل توافق و مبلغ پرداخت‌شده را (به تومان یا ریال) ویرایش کنید.</li>
+            <li>با دکمه <b>＋ پرداخت / دریافت جدید</b> تراکنش تازه‌ای با کد فعالیت مستقل ثبت می‌شود و با <b>ویرایش تراکنش</b> می‌توانید آخرین تراکنش آن طرف‌حساب را اصلاح کنید.</li>
+            <li>در <b>ورود گروهی لیست</b> هر خط را به صورت <code>نام، تلفن، مبلغ کل، پرداخت‌شده</code> وارد کنید؛ واحد را نیز می‌توانید تومان یا ریال انتخاب نمایید.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- بدهکاری‌ها و طلبکاری‌ها -->
+      <section class="page" id="debts">
+        <div class="pagehead">
+          <div><h1>بدهکاری‌ها و طلبکاری‌ها</h1><div class="sub">مانده حساب طرف‌حساب‌ها؛ چه کسانی باید به شما پرداخت کنند و شما به چه کسانی بدهکارید</div></div>
+          <button class="btn secondary" onclick="renderDebts()">↻ به‌روزرسانی</button>
+        </div>
+        <div class="debt-section receivable-section">
+          <div class="debt-heading">
+            <div><h2>طلبکاری‌ها</h2><p>مشتریانی که هنوز بخشی از مبلغ فاکتورشان را پرداخت نکرده‌اند</p></div>
+            <div class="debt-total"><span>مجموع طلب از مشتریان</span><strong id="receivableGrandTotal">۰ تومان</strong></div>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>نام مشتری</th><th>مبلغ کل</th><th>پرداخت‌شده</th><th>باقی‌مانده قابل دریافت</th><th>عملیات</th></tr></thead>
+              <tbody id="receivableRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="debt-section payable-section">
+          <div class="debt-heading">
+            <div><h2>بدهکاری‌ها</h2><p>خریدهای نسیه و مبالغی که هنوز به تأمین‌کنندگان پرداخت نکرده‌اید</p></div>
+            <div class="debt-total payable-total"><span>مجموع بدهی به تأمین‌کنندگان</span><strong id="payableGrandTotal">۰ تومان</strong></div>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>نام تأمین‌کننده</th><th>مبلغ کل</th><th>پرداخت‌شده</th><th>باقی‌مانده قابل پرداخت</th><th>عملیات</th></tr></thead>
+              <tbody id="payableRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="guide-box">
+          <h4>راهنمای بدهکاری‌ها و طلبکاری‌ها</h4>
+          <ul>
+            <li>مبالغ باقی‌مانده بر اساس اختلاف <code>مبلغ کل</code> و <code>پرداخت‌شده</code> هر طرف‌حساب محاسبه می‌شوند.</li>
+            <li>از دکمه <b>ویرایش / تسویه</b> در هر ردیف می‌توانید مستقیماً مبلغ کل یا پرداخت‌شده طرف‌حساب را اصلاح کنید.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- صندوق و بانک -->
+      <section class="page" id="cash">
+        <div class="pagehead">
+          <div><h1>صندوق و بانک</h1><div class="sub">مدیریت حساب‌ها، ویرایش نام و موجودی حساب‌ها و ویرایش/حذف گردش‌ها</div></div>
+          <div class="toolbar" style="margin-bottom:0">
+            <button class="btn secondary" onclick="openAccountEditModal()">✏️ ویرایش نام و موجودی حساب‌ها</button>
+            <button class="btn" onclick="openCashModal()">＋ ثبت افزایش / کاهش</button>
+          </div>
+        </div>
+        <div class="grid stats">
+          <div class="card"><div class="statlabel">موجودی کل</div><div class="statvalue green" id="cashTotal">۰</div></div>
+          <div class="card"><div class="statlabel" id="labelDrawer">صندوق نقدی</div><div class="statvalue" id="cashDrawer">۰</div></div>
+          <div class="card"><div class="statlabel" id="labelBank">حساب بانکی</div><div class="statvalue" id="cashBank">۰</div></div>
+          <div class="card"><div class="statlabel">تعداد گردش‌ها</div><div class="statvalue" id="cashCount">۰</div></div>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>کد فعالیت</th><th>تاریخ</th><th>شرح</th><th>حساب</th><th>مبلغ</th><th>نوع</th><th>عملیات</th></tr></thead>
+            <tbody id="cashRows"></tbody>
+          </table>
+        </div>
+        <div class="guide-box">
+          <h4>راهنمای صندوق و بانک</h4>
+          <ul>
+            <li>با <b>ویرایش نام و موجودی حساب‌ها</b> می‌توانید عنوان صندوق نقدی یا حساب بانکی را تغییر دهید یا موجودی مستقیم آن‌ها را (به تومان یا ریال) اصلاح کنید.</li>
+            <li>در جدول گردش‌ها هر ردیف دارای <b>کد فعالیت</b> است و با دکمه <b>ویرایش</b> می‌توانید تاریخ، شرح، حساب، مبلغ یا نوع ورود/خروج تراکنش را تغییر دهید و اثر آن روی موجودی به‌صورت خودکار به‌روز می‌شود.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- فاکتورها -->
+      <section class="page" id="invoices">
+        <div class="pagehead">
+          <div><h1>فاکتورها و اسناد</h1><div class="sub">ثبت، ویرایش، ثبت نهایی رمزدار (تکی و جمعی)، چاپ و ذخیره PDF</div></div>
+          <div class="toolbar" style="margin-bottom:0">
+            <button class="btn secondary" onclick="openBulkFinalizeModal()">🔒 ثبت نهایی جمعی</button>
+            <button class="btn" onclick="startFlow('invoice')">＋ فاکتور جدید</button>
+          </div>
+        </div>
+        <div class="toolbar invoice-filters">
+          <select class="field" id="invoiceTypeFilter" onchange="renderInvoices()"><option value="all">همه موارد</option><option value="فروش">فروش</option><option value="خرید">خرید</option></select>
+          <select class="field" id="invoicePaymentFilter" onchange="renderInvoices()"><option value="all">همه روش‌های پرداخت</option><option value="نقدی">نقدی</option><option value="بانک">کارت به کارت / بانکی</option><option value="چک">چکی</option><option value="نسیه">نسیه</option></select>
+          <select class="field" id="invoiceLockFilter" onchange="renderInvoices()"><option value="all">همه وضعیت‌ها</option><option value="draft">پیش‌نویس / قابل ویرایش</option><option value="finalized">ثبت نهایی‌شده (رمزدار)</option></select>
+          <button class="btn outline small" onclick="document.getElementById('invoiceTypeFilter').value='all';document.getElementById('invoicePaymentFilter').value='all';document.getElementById('invoiceLockFilter').value='all';renderInvoices()">نمایش همه</button>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="selectAllInvoices" onchange="toggleSelectAllInvoices(this.checked)" title="انتخاب همه فاکتورهای قابل نهایی‌سازی"></th>
+                <th>شماره / کد</th>
+                <th>تاریخ</th>
+                <th>نوع</th>
+                <th>طرف‌حساب</th>
+                <th>مبلغ نهایی</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="invoiceRows"></tbody>
+          </table>
+        </div>
+        <div class="guide-box">
+          <h4>راهنمای فاکتورها و ثبت نهایی رمزدار</h4>
+          <ul>
+            <li>فاکتورهای جدید ابتدا در وضعیت <b>قابل ویرایش</b> هستند و می‌توانید آن‌ها را ویرایش کنید یا با دکمه <b>ثبت نهایی</b> قفل کنید.</li>
+            <li>هنگام زدن <b>ثبت نهایی</b> (چه به صورت <b>تکی</b> در هر ردیف و چه به صورت <b>جمعی</b> با انتخاب چند فاکتور و دکمه «ثبت نهایی جمعی»)، سامانه از شما می‌خواهد یک <b>رمز عبور</b> تعیین کنید تا فاکتورها نهایی و محافظت شوند.</li>
+            <li>اگر بعداً خواستید فاکتور نهایی‌شده را ویرایش کنید، دکمه <b>ویرایش (با رمز)</b> را بزنید و همان رمز ثبت نهایی را وارد کنید تا قفل موقتاً باز شده و تغییرات اعمال شود.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- مالی شخصی -->
+      <section class="page" id="personal">
+        <div class="pagehead">
+          <div><h1>مالی شخصی و فعالیت‌های روزمره</h1><div class="sub">حساب‌ها، درآمد و هزینه، بودجه دسته‌ها، نمودار فعالیت‌های روزمره، اقساط و تراکنش‌ها</div></div>
+        </div>
+        <div id="pfBody"></div>
+        <div class="guide-box">
+          <h4>راهنمای مالی شخصی</h4>
+          <ul>
+            <li><b>ویرایش حساب‌ها و موجودی:</b> کنار هر حساب شخصی دکمه <b>ویرایش</b> وجود دارد تا نام حساب یا موجودی اولیه آن را تغییر دهید.</li>
+            <li><b>نمودار فعالیت‌های روزمره:</b> نمودار ستونی/خطی روزانه، میزان درآمد و هزینه روزهای ماه را نمایش می‌دهد تا الگوهای خرج‌کرد روزانه را ببینید.</li>
+            <li><b>ویرایش بودجه، اقساط و تراکنش‌ها:</b> بودجه هر دسته را مستقیم تغییر دهید و برای قسط‌ها یا تراکنش‌ها دکمه <b>ویرایش</b> را بزنید تا مبلغ (به تومان یا ریال)، تاریخ، دسته یا حساب اصلاح شود.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- بیلان مالی -->
+      <section class="page" id="reports">
+        <div class="pagehead">
+          <div><h1>بیلان مالی</h1><div class="sub">گزارش عملکرد هفتگی، ماهانه، سالانه و کل دوره</div></div>
+          <div class="toolbar" style="margin-bottom:0">
+            <select class="field" id="balancePeriod" onchange="renderBalance()">
+              <option value="all">کل دوره</option>
+              <option value="week">هفتگی</option>
+              <option value="month" selected>ماهانه</option>
+              <option value="year">سالانه</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid stats">
+          <div class="card"><div class="statlabel">مجموع فروش</div><div class="statvalue green" id="balSales">۰</div></div>
+          <div class="card"><div class="statlabel">مجموع خرید</div><div class="statvalue" id="balPurchases">۰</div></div>
+          <div class="card"><div class="statlabel">دریافت‌ها</div><div class="statvalue" id="balIn">۰</div></div>
+          <div class="card"><div class="statlabel">پرداخت‌ها</div><div class="statvalue" id="balOut">۰</div></div>
+        </div>
+        <div class="grid two" style="margin-top:14px">
+          <div class="card"><div class="statlabel">خالص عملکرد دوره</div><div class="statvalue green" id="balNet">۰</div></div>
+          <div class="card"><div class="statlabel">تعداد فاکتورهای دوره</div><div class="statvalue" id="balCount">۰</div></div>
+        </div>
+        <p class="hint" id="balanceCaption"></p>
+        <div class="guide-box">
+          <h4>راهنمای بیلان مالی</h4>
+          <ul>
+            <li>دوره زمانی گزارش را روی <b>هفتگی</b>، <b>ماهانه</b>، <b>سالانه</b> یا <b>کل دوره</b> تنظیم کنید.</li>
+            <li>تمام اعداد بیلان مالی با واحد نمایش انتخاب‌شده در نوار بالایی (تومان یا ریال) نمایش داده می‌شوند.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- حسابداری پیشرفته -->
+      <section class="page" id="advanced">
+        <div class="pagehead">
+          <div><h1>حسابداری پیشرفته</h1><div class="sub">دفترداری دوطرفه، دفاتر و گزارش‌های مالی، چک، انبار و دارایی ثابت</div></div>
+          <div class="toolbar no-print">
+            <button class="btn outline small" onclick="advCSV()">خروجی Excel</button>
+            <button class="btn outline small" onclick="advPrint()">چاپ / PDF</button>
+          </div>
+        </div>
+        <div class="toolbar no-print" id="advTabs"></div>
+        <div id="advBody"></div>
+        <div class="guide-box">
+          <h4>راهنمای حسابداری پیشرفته</h4>
+          <ul>
+            <li>اسناد فاکتورها، گردش‌های صندوق/بانک، چک‌ها و خروج انبار به‌صورت خودکار در دفتر روزنامه و دفتر کل منعکس می‌شوند.</li>
+            <li>در تب تحلیل، می‌توانید بودجه ماهانه حساب‌های هزینه را ویرایش و سن بدهی مشتریان و تأمین‌کنندگان را بررسی کنید.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- پنل‌های زیرمجموعه -->
+      <section class="page" id="panels">
+        <div class="pagehead">
+          <div><h1>پنل‌های زیرمجموعه</h1><div class="sub">ساخت پنل مستقل برای کسب‌وکارها از پنل مادر</div></div>
+          <button class="btn" onclick="openPanelModal()">＋ ساخت پنل</button>
+        </div>
+        <div class="card" style="margin-bottom:14px">
+          <b>پنل مادر</b>
+          <p class="hint">از این بخش می‌توانید برای هر کسب‌وکار یا کاربر یک حساب زیرمجموعه با نام کاربری و رمز بسازید و نسخه آن را مدیریت کنید.</p>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>نام پنل</th><th>نسخه انتخابی</th><th>نام کاربری</th><th>تاریخ ایجاد</th><th>وضعیت</th><th>دسترسی</th></tr></thead>
+            <tbody id="panelRows"></tbody>
+          </table>
+        </div>
+        <div class="guide-box">
+          <h4>راهنمای پنل‌های زیرمجموعه</h4>
+          <ul>
+            <li>هر حساب زیرمجموعه فضای کاری مستقل خود را دارد و تغییر فایل اصلی سایت باعث پاک شدن اطلاعات یا فعالیت‌های آن نمی‌شود.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ناحیه چاپ -->
+      <section class="page" id="invoicePrint"><div id="printContent" class="print-area"></div></section>
+    </div>
+  </main>
+</div>
+
+<div class="modalback" id="modalBack" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modalhead"><h3 id="modalTitle"></h3><button class="x" onclick="closeModal()">✕</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL='https://rdpgtveauhmrqbhvkocn.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_KGMNHX4V2XGLlza0t5ylTA_SAs6SVmT';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let currentUser=null;
+const today=()=>new Date().toLocaleDateString('fa-IR');
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ===== واحد نمایش (تومان / ریال) و تبدیل ورودی ===== */
+// مبلغ پایه در سیستم همیشه به «تومان» ذخیره می‌شود تا همه محاسبات و داده‌های قبلی کاربران کاملاً سازگار بمانند.
+const initial={
+  setupDone:false,
+  cash:{drawer:0,bank:0,drawerName:'صندوق نقدی',bankName:'حساب بانکی'},
+  parties:[],
+  invoices:[],
+  movements:[],
+  panels:[],
+  activity:[],
+  seq:1,
+  actSeq:1001,
+  displayUnit:'toman'
+};
+let db=structuredClone(initial),flow=null,step=0,answers={},editingInvoice=null;
+
+function getDisplayUnit(){return db.displayUnit==='rial'?'rial':'toman'}
+function unitSuffix(){return getDisplayUnit()==='rial'?'ریال':'تومان'}
+function toDisplayVal(tomanAmount){
+  const v=Number(tomanAmount||0);
+  return getDisplayUnit()==='rial'?Math.round(v*10):Math.round(v);
+}
+function fmtAmt(tomanAmount){
+  return fa(toDisplayVal(tomanAmount))+' '+unitSuffix();
+}
+const money=fmtAmt;
+function parseEnteredAmountToToman(rawVal, unit){
+  const cleaned=String(rawVal??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬\s]/g,'');
+  const num=Number(cleaned);
+  if(!Number.isFinite(num)||num<0)return NaN;
+  return unit==='rial'?Math.round(num/10):Math.round(num);
+}
+function amountInputHTML(name, defaultTomanVal=0, required=true, idAttr=''){
+  const u=getDisplayUnit();
+  const shown=defaultTomanVal?toDisplayVal(defaultTomanVal):'';
+  return `<div class="unit-row">
+    <input class="field" name="${name}" ${idAttr?`id="${idAttr}"`:''} type="number" step="any" min="0" ${required?'required':''} value="${shown}" placeholder="مقدار را وارد کنید">
+    <select class="field unit-sel" name="${name}_unit">
+      <option value="toman" ${u==='toman'?'selected':''}>تومان</option>
+      <option value="rial" ${u==='rial'?'selected':''}>ریال</option>
+    </select>
+  </div>`;
+}
+function setDisplayUnit(u){
+  db.displayUnit=u==='rial'?'rial':'toman';
+  const sel=document.getElementById('globalDisplayUnit');
+  if(sel)sel.value=db.displayUnit;
+  const badge=document.getElementById('sideUnitBadge');
+  if(badge)badge.textContent=getDisplayUnit()==='rial'?'ریال':'تومان';
+  renderAll();
+  if(currentUser)saveLocalOnly();
+}
+
+function ensureSchemaIntegrity(){
+  db={...structuredClone(initial),...(db||{}),cash:{...initial.cash,...((db&&db.cash)||{})}};
+  db.cash.drawerName=db.cash.drawerName||'صندوق نقدی';
+  db.cash.bankName=db.cash.bankName||'حساب بانکی';
+  db.parties=Array.isArray(db.parties)?db.parties:[];
+  db.invoices=Array.isArray(db.invoices)?db.invoices:[];
+  db.movements=Array.isArray(db.movements)?db.movements:[];
+  db.panels=Array.isArray(db.panels)?db.panels:[];
+  db.seq=Number(db.seq)||1;
+  db.actSeq=Number(db.actSeq)||1001;
+  db.displayUnit=db.displayUnit==='rial'?'rial':'toman';
+
+  // حفظ و مهاجرت فعالیت‌های قبلی کاربران بدون حذف هیچ‌کدام + اختصاص کد یکتا برای جست‌وجو
+  const rawActs=Array.isArray(db.activity)?db.activity:[];
+  db.activity=rawActs.map((item,idx)=>{
+    if(typeof item==='string'){
+      const code='ACT-'+(1000+idx+1);
+      return {id:uid(),code,text:item,date:today(),category:'عمومی',refCode:''};
+    }
+    return {
+      id:item.id||uid(),
+      code:item.code||('ACT-'+(db.actSeq++)),
+      text:item.text||String(item.note||'فعالیت ثبت‌شده'),
+      date:item.date||today(),
+      category:item.category||'عمومی',
+      refCode:item.refCode||''
+    };
+  });
+  const maxNum=db.activity.reduce((m,a)=>{
+    const match=String(a.code||'').match(/(\d+)$/);
+    return match?Math.max(m,Number(match[1])):m;
+  },1000);
+  if(db.actSeq<=maxNum)db.actSeq=maxNum+1;
+
+  // اطمینان از وجود کد فعالیت برای گردش‌ها و فاکتورها
+  db.movements.forEach(m=>{if(!m.id)m.id=uid();if(!m.actCode)m.actCode=nextActCode()});
+  db.invoices.forEach(inv=>{if(!inv.id)inv.id=uid();if(!inv.actCode)inv.actCode=nextActCode()});
+}
+function nextActCode(){
+  ensureSchemaIntegrity();
+  return 'ACT-'+(db.actSeq++);
+}
+function recordActivity(text, category='عمومی', refCode='', customCode=''){
+  ensureSchemaIntegrity();
+  const code=customCode||nextActCode();
+  const entry={id:uid(),code,text:String(text||''),date:today(),category,refCode:refCode||code};
+  db.activity.push(entry);
+  return entry;
+}
+function saveLocalOnly(){
+  renderAll();
+  if(currentUser){
+    try{localStorage.setItem('hesabyar_backup_'+currentUser.id,JSON.stringify(db));}catch(e){}
+  }
+}
+async function save(){
+  ensureSchemaIntegrity();
+  renderAll();
+  if(!currentUser)return;
+  try{localStorage.setItem('hesabyar_backup_'+currentUser.id,JSON.stringify(db));}catch(e){}
+  const {error}=await sb.from('user_workspaces').upsert({user_id:currentUser.id,data:db,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  if(error){console.error(error);alert('ذخیره در سرور انجام نشد (نسخه پشتیبان محلی حفظ شد): '+error.message);}
+}
+async function hydrateWorkspace(user){
+  const {data,error}=await sb.from('user_workspaces').select('data').eq('user_id',user.id).maybeSingle();
+  if(error)throw error;
+  let localBackup=null;
+  try{const raw=localStorage.getItem('hesabyar_backup_'+user.id);if(raw)localBackup=JSON.parse(raw);}catch(e){}
+  if(data?.data){
+    db={...structuredClone(initial),...data.data,cash:{...initial.cash,...(data.data.cash||{})}};
+    if(localBackup && Array.isArray(localBackup.activity) && (!Array.isArray(data.data.activity) || localBackup.activity.length > data.data.activity.length)){
+      db.activity=localBackup.activity;
+    }
+  }else if(localBackup){
+    db={...structuredClone(initial),...localBackup,cash:{...initial.cash,...(localBackup.cash||{})}};
+    const {error:insertError}=await sb.from('user_workspaces').upsert({user_id:user.id,data:db,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+    if(insertError)throw insertError;
+  }else{
+    db=structuredClone(initial);
+    const {error:insertError}=await sb.from('user_workspaces').insert({user_id:user.id,data:db});
+    if(insertError)throw insertError;
+  }
+  ensureSchemaIntegrity();
+  setDisplayUnit(db.displayUnit);
+}
+
+const SUBACCOUNT_DOMAIN='sub.hesabyar.com';
+function authEmailForLogin(value){const v=value.trim();return v.includes('@')?v:(v.toLowerCase()+'@'+SUBACCOUNT_DOMAIN)}
+async function loadAccountContext(user){
+ const {data:profile,error}=await sb.from('profiles').select('is_platform_admin,account_type,plan,display_name,parent_user_id').eq('id',user.id).single();
+ if(error)throw new Error('پروفایل حساب پیدا نشد. ابتدا SQL جدید حساب‌یار را در Supabase اجرا کنید. '+error.message);
+ if(profile.is_platform_admin){user.role='mother';user.plan='full';}
+ else if(profile.account_type==='subaccount'){user.role='subaccount';user.plan=profile.plan||user.user_metadata?.plan||'simple';}
+ else {throw new Error('این حساب هنوز به‌عنوان حساب مادر یا زیرمجموعه فعال نشده است.');}
+ user.accountProfile=profile;return user;
+}
+async function doLogin(e){
+ e.preventDefault();const login=document.getElementById('loginUser').value.trim(),password=document.getElementById('loginPass').value,err=document.getElementById('loginError');err.textContent='در حال ورود…';
+ const {data,error}=await sb.auth.signInWithPassword({email:authEmailForLogin(login),password});
+ if(error){err.textContent='ورود ناموفق بود. نام کاربری یا رمز عبور را بررسی کنید.';return;}
+ try{currentUser=await loadAccountContext(data.user);await hydrateWorkspace(currentUser);showAuthenticated();}catch(ex){err.textContent='ورود انجام شد اما بارگذاری اطلاعات ناموفق بود: '+ex.message;}
+}
+function showAuthenticated(){
+ document.getElementById('authScreen').style.display='none';document.getElementById('mainApp').style.display='';
+ document.getElementById('userPill').textContent=currentUser.role==='mother'?'حساب مادر':(currentUser.user_metadata?.display_name||currentUser.email?.split('@')[0]||'حساب زیرمجموعه');
+ const pn=document.querySelector('[data-page=panels]');if(pn)pn.style.display=currentUser.role==='mother'?'':'none';
+ renderAll();applyPanelMode();
+ showPage(canAccessPage('dashboard')?'dashboard':'personal');
+ if(!db.setupDone&&currentUser.plan!=='daily')firstRun();
+}
+async function logout(){await sb.auth.signOut();document.getElementById('mainApp').style.display='none';document.getElementById('authScreen').style.display='flex';document.getElementById('loginPass').value='';currentUser=null;db=structuredClone(initial);}
+function changeMyPassword(){openModal('تغییر رمز عبور',`<form onsubmit="saveMyPassword(event)"><div class="formgroup"><label>رمز عبور جدید</label><input class="field" name="password" type="password" minlength="8" autocomplete="new-password" required></div><div class="formgroup"><label>تکرار رمز عبور جدید</label><input class="field" name="confirm" type="password" minlength="8" autocomplete="new-password" required></div><div class="actions"><button class="btn">ثبت رمز جدید</button></div></form>`)}
+async function saveMyPassword(e){e.preventDefault();const f=FD(e),password=String(f.get('password')),confirm=String(f.get('confirm'));if(password.length<8){alert('رمز باید حداقل ۸ کاراکتر باشد.');return}if(password!==confirm){alert('تکرار رمز با رمز جدید یکسان نیست.');return}const {error}=await sb.auth.updateUser({password});if(error){alert('تغییر رمز انجام نشد: '+error.message);return}closeModal();alert('رمز عبور با موفقیت تغییر کرد.')}
+async function initAuth(){const {data}=await sb.auth.getSession();if(data.session){try{currentUser=await loadAccountContext(data.session.user);await hydrateWorkspace(currentUser);showAuthenticated();}catch(e){document.getElementById('loginError').textContent=e.message;await sb.auth.signOut();}}}
+
+function showPage(id){
+  if(currentUser?.role==='subaccount'&&!canAccessPage(id)){alert('این بخش در نسخه اختصاص‌یافته به این حساب فعال نیست.');id=currentUser.plan==='daily'?'personal':'dashboard'}
+  if(id==='panels'&&currentUser?.role!=='mother'){alert('فقط پنل مادر اجازه مدیریت و ساخت پنل زیرمجموعه را دارد.');id='dashboard'}
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  document.getElementById('topTitle').textContent=({dashboard:'نمای کلی',chat:'دستیار حسابداری',customers:'طرف‌حساب‌ها',debts:'بدهکاری‌ها و طلبکاری‌ها',cash:'صندوق و بانک',invoices:'فاکتورها',reports:'بیلان مالی',advanced:'حسابداری پیشرفته',personal:'مالی شخصی',panels:'پنل‌های زیرمجموعه'})[id]||'';
+  if(id==='chat'&&!document.querySelector('#chatWindow .bubble'))resetChat();
+  if(id==='reports')renderBalance();
+  if(id==='advanced')advRender();
+  if(id==='personal')pfRender();
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function openModal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modalBack').classList.add('show')}
+function closeModal(){document.getElementById('modalBack').classList.remove('show')}
+
+function renderAll(){
+  ensureSchemaIntegrity();
+  const sel=document.getElementById('globalDisplayUnit');
+  if(sel)sel.value=getDisplayUnit();
+  const badge=document.getElementById('sideUnitBadge');
+  if(badge)badge.textContent=unitSuffix();
+  renderDashboard();renderParties();renderDebts();renderCash();renderInvoices();renderPanels();
+  if(document.getElementById('advanced')?.classList.contains('active'))advRender();
+  if(document.getElementById('personal')?.classList.contains('active'))pfRender();
+  if(document.getElementById('reports')?.classList.contains('active'))renderBalance();
+}
+
+function totals(){
+  let sales=db.invoices.filter(x=>x.type==='فروش').reduce((s,x)=>s+(+x.total||0),0);
+  let rec=db.parties.filter(p=>p.type!=='supplier').reduce((s,p)=>s+Math.max(0,(+p.due||0)-(+p.paid||0)),0);
+  let pay=db.parties.filter(p=>p.type!=='customer').reduce((s,p)=>s+Math.max(0,(+p.due||0)-(+p.paid||0)),0);
+  return{cash:(+db.cash.drawer||0)+(+db.cash.bank||0),sales,rec,pay};
+}
+
+function renderDashboard(){
+  let t=totals();
+  ['statCash','cashHero','cashTotal'].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=money(t.cash)});
+  document.getElementById('statSales').textContent=money(t.sales);
+  document.getElementById('statReceivable').textContent=money(t.rec);
+  document.getElementById('statPayable').textContent=money(t.pay);
+  document.getElementById('cashDrawer').textContent=money(db.cash.drawer);
+  document.getElementById('cashBank').textContent=money(db.cash.bank);
+  const ld=document.getElementById('labelDrawer'),lb=document.getElementById('labelBank');
+  if(ld)ld.textContent=db.cash.drawerName||'صندوق نقدی';
+  if(lb)lb.textContent=db.cash.bankName||'حساب بانکی';
+  document.getElementById('cashCount').textContent=fa(db.movements.length);
+
+  const q=(document.getElementById('activityQuickSearch')?.value||'').trim().toLowerCase();
+  let list=db.activity.slice().reverse();
+  if(q)list=list.filter(x=>(x.code+' '+x.text+' '+(x.category||'')).toLowerCase().includes(q));
+  const shown=list.slice(0,8);
+  document.getElementById('recentActivity').innerHTML=shown.length
+    ? shown.map(x=>`<div class="act-item"><div><span class="act-code">${esc(x.code)}</span> <b style="margin-right:6px">${esc(x.text)}</b><div class="hint">${esc(x.date)} · ${esc(x.category||'عمومی')}</div></div><button class="btn small outline" onclick="copyCode('${esc(x.code)}')">کپی کد</button></div>`).join('')
+    : '<div class="empty">هنوز فعالیتی ثبت نشده است.</div>';
+}
+
+function copyCode(code){
+  if(navigator.clipboard)navigator.clipboard.writeText(code).catch(()=>{});
+  alert('کد فعالیت کپی شد: '+code);
+}
+
+function openActivityLogModal(){
+  openModal('پنل کامل فعالیت‌ها و جست‌وجوی کد',`
+    <div class="toolbar">
+      <input class="field" id="modalActSearch" placeholder="جست‌وجو با کد (مثلاً ACT-1001) یا شرح..." oninput="filterModalActivities()">
+    </div>
+    <div id="modalActList" style="max-height:55vh;overflow:auto"></div>
+    <div class="actions"><button class="btn secondary" onclick="closeModal()">بستن</button></div>
+  `);
+  filterModalActivities();
+}
+function filterModalActivities(){
+  const q=(document.getElementById('modalActSearch')?.value||'').trim().toLowerCase();
+  const rows=db.activity.slice().reverse().filter(x=>!q||(x.code+' '+x.text+' '+(x.category||'')+' '+(x.date||'')).toLowerCase().includes(q));
+  const box=document.getElementById('modalActList');
+  if(!box)return;
+  box.innerHTML=rows.length
+    ? rows.map(x=>`<div class="act-item"><div><span class="act-code">${esc(x.code)}</span> <span class="hint">${esc(x.date)}</span><div style="margin-top:4px;font-size:13px">${esc(x.text)}</div></div><button class="btn small outline" onclick="copyCode('${esc(x.code)}')">کپی کد</button></div>`).join('')
+    : '<div class="empty">موردی با این کد یا عبارت پیدا نشد.</div>';
+}
+
+/* ===== طرف‌حساب‌ها و ویرایش کامل ===== */
+function renderParties(){
+  let q=(document.getElementById('partySearch')?.value||'').trim().toLowerCase(),f=document.getElementById('partyFilter')?.value||'all';
+  let arr=db.parties.filter(p=>(!q||(p.name+' '+(p.phone||'')).toLowerCase().includes(q))&&(f==='all'||p.type===f));
+  document.getElementById('partyRows').innerHTML=arr.map(p=>{
+    let due=+p.due||0,paid=+p.paid||0;
+    return `<tr>
+      <td><b>${esc(p.name)}</b></td>
+      <td>${p.type==='customer'?'مشتری':p.type==='supplier'?'تأمین‌کننده':'مشتری و تأمین‌کننده'}</td>
+      <td>${esc(p.phone||'—')}</td>
+      <td>${money(due)}</td>
+      <td class="green">${money(paid)}</td>
+      <td class="${due>paid?'red':'green'}">${money(Math.max(0,due-paid))}</td>
+      <td>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;min-width:340px">
+          <button class="btn small secondary" onclick="partyPayment('${p.id}')">＋ پرداخت / دریافت</button>
+          <button class="btn small outline" onclick="editParty('${p.id}')">✏️ ویرایش</button>
+          <button class="btn small outline" onclick="printPartyReceipt('${p.id}')">چاپ رسید</button>
+          <button class="btn small outline" onclick="editLatestPartyPayment('${p.id}')">ویرایش تراکنش</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="7" class="empty">طرف‌حسابی ثبت نشده است.</td></tr>';
+}
+
+function renderDebts(){
+  const customers=db.parties.filter(p=>p.type==='customer'||p.type==='both').map(p=>({...p,_due:+p.due||0,_paid:+p.paid||0,_remaining:Math.max(0,(+p.due||0)-(+p.paid||0))})).filter(p=>p._remaining>0).sort((a,b)=>b._remaining-a._remaining);
+  const suppliers=db.parties.filter(p=>p.type==='supplier'||p.type==='both').map(p=>({...p,_due:+p.due||0,_paid:+p.paid||0,_remaining:Math.max(0,(+p.due||0)-(+p.paid||0))})).filter(p=>p._remaining>0).sort((a,b)=>b._remaining-a._remaining);
+  const recTotal=customers.reduce((sum,p)=>sum+p._remaining,0),payTotal=suppliers.reduce((sum,p)=>sum+p._remaining,0);
+  const recTotalEl=document.getElementById('receivableGrandTotal'),payTotalEl=document.getElementById('payableGrandTotal');
+  if(recTotalEl)recTotalEl.textContent=money(recTotal);if(payTotalEl)payTotalEl.textContent=money(payTotal);
+  const recRows=document.getElementById('receivableRows'),payRows=document.getElementById('payableRows');
+  if(recRows)recRows.innerHTML=customers.map(p=>`<tr><td><b>${esc(p.name)}</b>${p.phone?`<div class="hint">${esc(p.phone)}</div>`:''}</td><td>${money(p._due)}</td><td class="green">${money(p._paid)}</td><td class="red"><b>${money(p._remaining)}</b></td><td><button class="btn small outline" onclick="editParty('${p.id}')">✏️ ویرایش مانده</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">در حال حاضر طلب پرداخت‌نشده‌ای از مشتریان ندارید.</td></tr>';
+  if(payRows)payRows.innerHTML=suppliers.map(p=>`<tr><td><b>${esc(p.name)}</b>${p.phone?`<div class="hint">${esc(p.phone)}</div>`:''}</td><td>${money(p._due)}</td><td class="green">${money(p._paid)}</td><td class="red"><b>${money(p._remaining)}</b></td><td><button class="btn small outline" onclick="editParty('${p.id}')">✏️ ویرایش مانده</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">در حال حاضر بدهی پرداخت‌نشده‌ای به تأمین‌کنندگان ندارید.</td></tr>';
+}
+
+function openPartyModal(){partyForm()}
+function editParty(id){let p=db.parties.find(x=>x.id===id);if(p)partyForm(p)}
+function partyForm(p={}){
+  openModal(p.id?'ویرایش طرف‌حساب و مبالغ':'افزودن طرف‌حساب',`<form onsubmit="saveParty(event,'${p.id||''}')">
+    <div class="formgrid">
+      <div class="formgroup full"><label>نام و نام خانوادگی / شرکت</label><input class="field" name="name" required value="${esc(p.name||'')}" placeholder="مثلاً امیر احمدی"></div>
+      <div class="formgroup"><label>نوع طرف‌حساب</label><select class="field" name="type"><option value="customer" ${p.type==='customer'?'selected':''}>مشتری</option><option value="supplier" ${p.type==='supplier'?'selected':''}>خریدار / تأمین‌کننده</option><option value="both" ${p.type==='both'?'selected':''}>هر دو</option></select></div>
+      <div class="formgroup"><label>شماره تلفن</label><input class="field" name="phone" value="${esc(p.phone||'')}" placeholder="09..."></div>
+      <div class="formgroup"><label>کل مبلغ توافق / فاکتور</label>${amountInputHTML('due',p.due||0,false)}</div>
+      <div class="formgroup"><label>مبلغ پرداخت‌شده</label>${amountInputHTML('paid',p.paid||0,false)}</div>
+    </div>
+    <div class="actions"><button class="btn">ذخیره طرف‌حساب</button></div>
+  </form>`);
+}
+function saveParty(e,id){
+  e.preventDefault();let f=FD(e);
+  const dueVal=parseEnteredAmountToToman(f.get('due'),f.get('due_unit'));
+  const paidVal=parseEnteredAmountToToman(f.get('paid'),f.get('paid_unit'));
+  if(Number.isNaN(dueVal)||Number.isNaN(paidVal)){alert('مبلغ واردشده معتبر نیست.');return}
+  let p={id:id||uid(),name:String(f.get('name')).trim(),type:f.get('type'),phone:String(f.get('phone')||'').trim(),due:dueVal,paid:paidVal};
+  if(id)db.parties=db.parties.map(x=>x.id===id?p:x);else db.parties.push(p);
+  const act=recordActivity((id?'ویرایش':'ثبت')+' طرف‌حساب '+p.name+' (توافق: '+money(p.due)+')','طرف‌حساب');
+  save();closeModal();alert('ذخیره شد · کد فعالیت: '+act.code);
+}
+
+function partyPayment(id){
+  let p=db.parties.find(x=>x.id===id);if(!p)return;let isSupplier=p.type==='supplier';
+  openModal((isSupplier?'پرداخت جدید به ':'دریافت جدید از ')+esc(p.name),`<form onsubmit="savePartyPayment(event,'${id}')">
+    <div class="formgroup"><label>مبلغ تراکنش</label>${amountInputHTML('amount',0,true)}</div>
+    <div class="formgroup"><label>${isSupplier?'پرداخت از':'واریز به'}</label><select class="field" name="account"><option value="drawer">${esc(db.cash.drawerName||'صندوق')}</option><option value="bank">${esc(db.cash.bankName||'بانک')}</option></select></div>
+    <div class="actions"><button class="btn">ثبت تراکنش جدید</button></div>
+  </form>`);
+}
+function savePartyPayment(e,id){
+  e.preventDefault();let f=FD(e),amount=parseEnteredAmountToToman(f.get('amount'),f.get('amount_unit')),p=db.parties.find(x=>x.id===id),acc=f.get('account');
+  if(!p||Number.isNaN(amount)||amount<=0){alert('مبلغ معتبر وارد کنید.');return}
+  let isSupplier=p.type==='supplier';
+  if(isSupplier&&db.cash[acc]<amount){alert('موجودی کافی نیست.');return}
+  const code=nextActCode();
+  let movement={id:uid(),actCode:code,partyId:id,date:today(),note:(isSupplier?'پرداخت به ':'دریافت از ')+p.name,account:acc,amount,kind:isSupplier?'خروج':'ورود',partyPayment:true};
+  db.cash[acc]+=isSupplier?-amount:amount;p.paid=(+p.paid||0)+amount;db.movements.push(movement);
+  recordActivity(`${isSupplier?'پرداخت':'دریافت'} ${money(amount)} برای ${p.name} ثبت شد`,'تراکنش',code,code);
+  save();closeModal();alert('ثبت شد · کد فعالیت: '+code);
+}
+function partyMovements(p){return db.movements.filter(m=>m.partyId===p.id||(m.partyPayment&&String(m.note||'').includes(p.name))||(!m.partyId&&((String(m.note||'').startsWith('دریافت از '+p.name))||(String(m.note||'').startsWith('پرداخت به '+p.name))))).reverse()}
+function latestPartyMovement(id){let p=db.parties.find(x=>x.id===id);if(!p)return null;return {p,m:partyMovements(p)[0]||null}}
+function editLatestPartyPayment(id){
+  let found=latestPartyMovement(id);
+  if(!found||!found.m){alert('برای این طرف‌حساب هنوز تراکنش دریافتی یا پرداختی ثبت نشده است. ابتدا «پرداخت / دریافت» را بزنید.');return}
+  openEditMovementModal(found.m.id, found.p.id);
+}
+function printPartyReceipt(id){
+  let found=latestPartyMovement(id);if(!found||!found.m){alert('هنوز تراکنشی برای چاپ رسید این طرف‌حساب ثبت نشده است.');return}
+  let {p,m}=found,kind=m.kind||(String(m.note||'').startsWith('پرداخت')?'خروج':'ورود');
+  const code=m.actCode||m.id||'—';
+  document.getElementById('printContent').innerHTML=`<div style="font-family:Vazirmatn,Tahoma;padding:35px;color:#172b24" dir="rtl"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #167a58;padding-bottom:15px"><div><h1>رسید ${kind==='ورود'?'دریافت وجه':'پرداخت وجه'}</h1><p>حساب‌یار</p></div><div>کد فعالیت / رسید: <b>${esc(code)}</b><br>تاریخ: ${esc(m.date||today())}</div></div><p style="margin-top:28px">طرف‌حساب: <b>${esc(p.name)}</b></p><p>شماره تماس: ${esc(p.phone||'—')}</p><p>مبلغ: <b>${money(m.amount)}</b></p><p>حساب: ${m.account==='bank'?esc(db.cash.bankName||'بانک'):esc(db.cash.drawerName||'صندوق')}</p><p>شرح: ${esc(m.note||'تراکنش طرف‌حساب')}</p><p style="margin-top:65px">امضا پرداخت‌کننده: ............................ &nbsp;&nbsp; امضا دریافت‌کننده: ............................</p><p style="color:#718078;font-size:11px;margin-top:35px">این رسید با کد ${esc(code)} از سامانه حساب‌یار صادر شده است.</p></div>`;
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('invoicePrint').classList.add('active');setTimeout(()=>window.print(),120);
+}
+function openImportModal(){
+  openModal('ورود گروهی مشتری‌ها',`<p class="hint">هر خط را به این شکل بنویسید: نام، تلفن، مبلغ کل، مبلغ پرداخت‌شده. نمونه: امیر احمدی، 09120000000، 2000000، 1000000</p>
+  <form onsubmit="importParties(event)">
+    <div class="formgroup"><label>واحد مبالغ واردشده در لیست</label><select class="field unit-sel" name="unit"><option value="toman" ${getDisplayUnit()==='toman'?'selected':''}>تومان</option><option value="rial" ${getDisplayUnit()==='rial'?'selected':''}>ریال</option></select></div>
+    <textarea class="field" name="list" rows="7" placeholder="امیر احمدی، 09120000000، 2000000، 1000000&#10;سارا محمدی، 09121111111، 1500000، 500000" required></textarea>
+    <div class="actions"><button class="btn">افزودن لیست</button></div>
+  </form>`);
+}
+function importParties(e){
+  e.preventDefault();let f=FD(e),text=f.get('list'),unit=f.get('unit')||'toman';let count=0;
+  text.split(/\n/).forEach(line=>{let a=line.split(/[،,]/).map(x=>x.trim());if(a[0]){
+    const due=parseEnteredAmountToToman(a[2]||0,unit)||0;
+    const paid=parseEnteredAmountToToman(a[3]||0,unit)||0;
+    db.parties.push({id:uid(),name:a[0],phone:a[1]||'',type:'customer',due,paid});count++;
+  }});
+  const act=recordActivity(`${fa(count)} طرف‌حساب از لیست متنی اضافه شد`,'طرف‌حساب');
+  save();closeModal();alert('افزوده شد · کد فعالیت: '+act.code);
+}
+
+/* ===== صندوق و بانک: تغییر نام حساب، موجودی و ویرایش تراکنش‌ها ===== */
+function renderCash(){
+  document.getElementById('cashRows').innerHTML=db.movements.slice().reverse().map(m=>{
+    m.id=m.id||uid();m.actCode=m.actCode||nextActCode();
+    return `<tr>
+      <td><span class="act-code">${esc(m.actCode)}</span></td>
+      <td>${esc(m.date)}</td>
+      <td>${esc(m.note)}</td>
+      <td>${m.account==='bank'?esc(db.cash.bankName||'بانک'):esc(db.cash.drawerName||'صندوق')}</td>
+      <td>${money(m.amount)}</td>
+      <td><span class="tag ${m.kind==='خروج'?'bad':''}">${esc(m.kind)}</span></td>
+      <td><button class="btn small outline" onclick="openEditMovementModal('${m.id}')">✏️ ویرایش</button></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="7" class="empty">گردشی ثبت نشده است.</td></tr>';
+}
+
+function openAccountEditModal(){
+  openModal('تغییر نام و موجودی حساب‌ها',`<form onsubmit="saveAccountEdit(event)">
+    <div class="formgrid">
+      <div class="formgroup"><label>نام حساب نقدی اول</label><input class="field" name="drawerName" value="${esc(db.cash.drawerName||'صندوق نقدی')}" required></div>
+      <div class="formgroup"><label>موجودی فعلی حساب نقدی</label>${amountInputHTML('drawer',db.cash.drawer||0,true)}</div>
+      <div class="formgroup"><label>نام حساب بانکی اول</label><input class="field" name="bankName" value="${esc(db.cash.bankName||'حساب بانکی')}" required></div>
+      <div class="formgroup"><label>موجودی فعلی حساب بانکی</label>${amountInputHTML('bank',db.cash.bank||0,true)}</div>
+    </div>
+    <div class="actions"><button class="btn">ذخیره تغییرات حساب‌ها</button></div>
+  </form>`);
+}
+function saveAccountEdit(e){
+  e.preventDefault();let f=FD(e);
+  const dVal=parseEnteredAmountToToman(f.get('drawer'),f.get('drawer_unit'));
+  const bVal=parseEnteredAmountToToman(f.get('bank'),f.get('bank_unit'));
+  if(Number.isNaN(dVal)||Number.isNaN(bVal)||dVal<0||bVal<0){alert('موجودی نامعتبر است.');return}
+  db.cash.drawerName=String(f.get('drawerName')).trim()||'صندوق نقدی';
+  db.cash.bankName=String(f.get('bankName')).trim()||'حساب بانکی';
+  db.cash.drawer=dVal;
+  db.cash.bank=bVal;
+  db.setupDone=true;
+  const act=recordActivity(`ویرایش نام و موجودی حساب‌ها (${db.cash.drawerName}: ${money(dVal)}، ${db.cash.bankName}: ${money(bVal)})`,'صندوق و بانک');
+  save();closeModal();alert('تغییرات ذخیره شد · کد فعالیت: '+act.code);
+}
+
+function openCashModal(){
+  openModal('موجودی اولیه یا گردش صندوق / بانک',`<form onsubmit="saveCash(event)">
+    <div class="formgroup"><label>نوع عملیات</label><select class="field" name="kind"><option>افزایش</option><option>کاهش</option></select></div>
+    <div class="formgroup"><label>مبلغ</label>${amountInputHTML('amount',0,true)}</div>
+    <div class="formgroup"><label>واریز / برداشت از</label><select class="field" name="account"><option value="drawer">${esc(db.cash.drawerName||'صندوق نقدی')}</option><option value="bank">${esc(db.cash.bankName||'حساب بانکی')}</option></select></div>
+    <div class="formgroup"><label>شرح</label><input class="field" name="note" placeholder="مثلاً موجودی اولیه یا واریز شرکت"></div>
+    <div class="actions"><button class="btn">ثبت</button></div>
+  </form>`);
+}
+function saveCash(e){
+  e.preventDefault();let f=FD(e),kind=f.get('kind'),amount=parseEnteredAmountToToman(f.get('amount'),f.get('amount_unit')),account=f.get('account');
+  if(Number.isNaN(amount)||amount<=0){alert('مبلغ معتبر وارد کنید.');return}
+  if(kind==='کاهش'&&db.cash[account]<amount){alert('موجودی این حساب کافی نیست.');return}
+  const code=nextActCode();
+  const note=String(f.get('note')||'').trim()||(kind+' موجودی');
+  db.cash[account]+=kind==='افزایش'?amount:-amount;
+  db.movements.push({id:uid(),actCode:code,date:today(),note,account,amount,kind:kind==='افزایش'?'ورود':'خروج',cp:'3100'});
+  recordActivity(`${kind} ${money(amount)} در ${account==='bank'?(db.cash.bankName||'بانک'):(db.cash.drawerName||'صندوق')}`,'صندوق و بانک',code,code);
+  db.setupDone=true;save();closeModal();alert('ثبت شد · کد فعالیت: '+code);
+}
+
+function openEditMovementModal(movementId, partyId=null){
+  const m=db.movements.find(x=>x.id===movementId);if(!m)return;
+  const p=partyId?db.parties.find(x=>x.id===partyId):(m.partyId?db.parties.find(x=>x.id===m.partyId):null);
+  const inferredKind=m.kind||(String(m.note||'').startsWith('پرداخت')?'خروج':'ورود');
+  openModal('ویرایش تراکنش · '+(m.actCode||m.id),`<form onsubmit="updateMovement(event,'${m.id}','${p?p.id:''}')">
+    <div class="formgroup"><label>مبلغ تراکنش</label>${amountInputHTML('amount',m.amount||0,true)}</div>
+    <div class="formgroup"><label>حساب</label><select class="field" name="account"><option value="drawer" ${m.account==='drawer'?'selected':''}>${esc(db.cash.drawerName||'صندوق')}</option><option value="bank" ${m.account==='bank'?'selected':''}>${esc(db.cash.bankName||'بانک')}</option></select></div>
+    <div class="formgroup"><label>نوع تراکنش</label><select class="field" name="kind"><option value="ورود" ${inferredKind==='ورود'?'selected':''}>ورود / دریافت</option><option value="خروج" ${inferredKind==='خروج'?'selected':''}>خروج / پرداخت</option></select></div>
+    <div class="formgroup"><label>شرح</label><input class="field" name="note" value="${esc(m.note||'')}" required></div>
+    <div class="formgroup"><label>تاریخ</label><input class="field" name="date" value="${esc(m.date||today())}" required></div>
+    <div class="actions"><button class="btn">ذخیره تغییرات</button></div>
+  </form>`);
+}
+function updateMovement(e, movementId, partyId){
+  e.preventDefault();let f=FD(e);
+  const newAmount=parseEnteredAmountToToman(f.get('amount'),f.get('amount_unit'));
+  if(Number.isNaN(newAmount)||newAmount<=0){alert('مبلغ معتبر وارد کنید.');return}
+  const newAccount=f.get('account'),newKind=f.get('kind'),newNote=String(f.get('note')).trim(),newDate=String(f.get('date')).trim();
+  const m=db.movements.find(x=>x.id===movementId);if(!m)return;
+
+  const oldAmount=+m.amount||0,oldAccount=m.account||'drawer',oldKind=m.kind||(String(m.note||'').startsWith('پرداخت')?'خروج':'ورود');
+  const oldDelta=oldKind==='ورود'?oldAmount:-oldAmount;
+  const newDelta=newKind==='ورود'?newAmount:-newAmount;
+  const projectedOld=db.cash[oldAccount]-oldDelta;
+  if(newAccount===oldAccount){
+    if(projectedOld+newDelta<0){alert('موجودی حساب برای این تغییر کافی نیست.');return}
+  }else{
+    if(projectedOld<0){alert('برگرداندن تراکنش قبلی باعث موجودی منفی می‌شود.');return}
+    if(db.cash[newAccount]+newDelta<0){alert('موجودی حساب مقصد کافی نیست.');return}
+  }
+  db.cash[oldAccount]=projectedOld;
+  db.cash[newAccount]+=newDelta;
+
+  const p=partyId?db.parties.find(x=>x.id===partyId):null;
+  if(p && m.partyPayment){
+    const partyContribution=(kind,amount)=>p.type==='supplier'?(kind==='خروج'?amount:-amount):(kind==='ورود'?amount:-amount);
+    p.paid=Math.max(0,(+p.paid||0)+partyContribution(newKind,newAmount)-partyContribution(oldKind,oldAmount));
+  }
+  m.amount=newAmount;m.account=newAccount;m.kind=newKind;m.note=newNote;m.date=newDate;
+  const code=m.actCode||nextActCode();m.actCode=code;
+  recordActivity(`ویرایش تراکنش (${code}): ${newNote} به مبلغ ${money(newAmount)}`,'تراکنش',code,code);
+  save();closeModal();alert('تراکنش ویرایش شد · کد فعالیت: '+code);
+}
+
+/* ===== فاکتورها: ویرایش، ثبت نهایی تکی و جمعی با رمز ===== */
+function renderInvoices(){
+  let tf=document.getElementById('invoiceTypeFilter')?.value||'all';
+  let pf=document.getElementById('invoicePaymentFilter')?.value||'all';
+  let lf=document.getElementById('invoiceLockFilter')?.value||'all';
+  let rows=db.invoices.filter(i=>{
+    if(tf!=='all'&&i.type!==tf)return false;
+    if(pf!=='all'&&i.payment!==pf)return false;
+    if(lf==='draft'&&i.finalized)return false;
+    if(lf==='finalized'&&!i.finalized)return false;
+    return true;
+  });
+  document.getElementById('invoiceRows').innerHTML=rows.slice().reverse().map(i=>{
+    i.actCode=i.actCode||nextActCode();
+    const statusBadge=i.finalized
+      ? `<span class="tag lock">🔒 ثبت نهایی‌شده</span>`
+      : `<span class="tag warn">قابل ویرایش</span>`;
+    const editBtn=i.finalized
+      ? `<button class="btn small outline" onclick="unlockAndEditInvoice('${i.id}')">🔓 ویرایش (با رمز)</button>`
+      : `<button class="btn small secondary" onclick="openEditInvoiceModal('${i.id}')">✏️ ویرایش</button>`;
+    const finalizeBtn=i.finalized
+      ? ''
+      : `<button class="btn small" onclick="openFinalizeInvoicesModal(['${i.id}'])">ثبت نهایی</button>`;
+    return `<tr>
+      <td>${!i.finalized?`<input type="checkbox" class="inv-check" value="${i.id}">`:'—'}</td>
+      <td><b>${esc(i.no)}</b><div class="act-code">${esc(i.actCode)}</div></td>
+      <td>${esc(i.date)}</td>
+      <td>${esc(i.type)}</td>
+      <td>${esc(i.partyName)}</td>
+      <td><b>${money(i.total)}</b></td>
+      <td>${statusBadge}</td>
+      <td>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;min-width:250px">
+          ${finalizeBtn}
+          ${editBtn}
+          <button class="btn small outline" onclick="printInvoice('${i.id}')">چاپ / PDF</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="8" class="empty">هنوز فاکتوری ثبت نشده است.</td></tr>';
+}
+
+function toggleSelectAllInvoices(checked){
+  document.querySelectorAll('.inv-check').forEach(cb=>cb.checked=checked);
+}
+function openBulkFinalizeModal(){
+  const selected=[...document.querySelectorAll('.inv-check:checked')].map(cb=>cb.value);
+  if(!selected.length){alert('حداقل یک فاکتور قابل ویرایش را با تیک انتخاب کنید.');return}
+  openFinalizeInvoicesModal(selected);
+}
+function openFinalizeInvoicesModal(ids){
+  const list=db.invoices.filter(x=>ids.includes(x.id)&&!x.finalized);
+  if(!list.length){alert('فاکتور انتخاب‌شده از قبل نهایی شده است.');return}
+  openModal('ثبت نهایی فاکتور با تعیین رمز',`<form onsubmit="commitFinalizeInvoices(event,${JSON.stringify(list.map(x=>x.id))})">
+    <p class="hint">شما در حال ثبت نهایی <b>${fa(list.length)}</b> فاکتور (${list.map(x=>esc(x.no)).join('، ')}) هستید. برای ثبت نهایی و محافظت از آن‌ها یک رمز تعیین کنید؛ در صورت نیاز به ویرایش بعدی، همین رمز لازم خواهد بود.</p>
+    <div class="formgroup"><label>تعیین رمز ثبت نهایی (حداقل ۴ کاراکتر)</label><input class="field" type="password" name="pin" minlength="4" required placeholder="مثلاً 1405 یا رمز دلخواه"></div>
+    <div class="formgroup"><label>تکرار رمز</label><input class="field" type="password" name="pin2" minlength="4" required placeholder="تکرار رمز"></div>
+    <div class="actions"><button class="btn">تأیید و ثبت نهایی</button></div>
+  </form>`);
+}
+function commitFinalizeInvoices(e, ids){
+  e.preventDefault();let f=FD(e),pin=String(f.get('pin')||''),pin2=String(f.get('pin2')||'');
+  if(pin.length<4){alert('رمز باید حداقل ۴ کاراکتر باشد.');return}
+  if(pin!==pin2){alert('رمز و تکرار رمز یکسان نیستند.');return}
+  let count=0,codes=[];
+  db.invoices.forEach(inv=>{
+    if(ids.includes(inv.id)&&!inv.finalized){
+      inv.finalized=true;
+      inv.lockPin=pin;
+      inv.finalizedAt=today();
+      count++;
+      codes.push(inv.actCode||inv.no);
+    }
+  });
+  const act=recordActivity(`ثبت نهایی رمزدار ${fa(count)} فاکتور (${codes.join('، ')})`,'فاکتور');
+  save();closeModal();
+  alert(`${fa(count)} فاکتور با موفقیت ثبت نهایی شد · کد فعالیت: ${act.code}`);
+}
+function unlockAndEditInvoice(id){
+  const inv=db.invoices.find(x=>x.id===id);if(!inv)return;
+  if(!inv.finalized||!inv.lockPin){openEditInvoiceModal(id);return}
+  openModal('ورود رمز برای ویرایش فاکتور '+esc(inv.no),`<form onsubmit="verifyInvoicePin(event,'${id}')">
+    <p class="hint">این فاکتور ثبت نهایی شده است. برای ویرایش آن رمز ثبت نهایی را وارد کنید.</p>
+    <div class="formgroup"><label>رمز ثبت نهایی</label><input class="field" type="password" name="pin" required autofocus></div>
+    <div class="actions"><button class="btn">تأیید و باز کردن فرم ویرایش</button></div>
+  </form>`);
+}
+function verifyInvoicePin(e, id){
+  e.preventDefault();let f=FD(e),pin=String(f.get('pin')||'');
+  const inv=db.invoices.find(x=>x.id===id);if(!inv)return;
+  if(pin!==inv.lockPin){alert('رمز واردشده اشتباه است.');return}
+  closeModal();
+  openEditInvoiceModal(id);
+}
+function openEditInvoiceModal(id){
+  const inv=db.invoices.find(x=>x.id===id);if(!inv)return;
+  openModal('ویرایش فاکتور '+esc(inv.no),`<form onsubmit="saveEditedInvoice(event,'${id}')">
+    <div class="formgrid">
+      <div class="formgroup"><label>نوع فاکتور</label><select class="field" name="type"><option value="فروش" ${inv.type==='فروش'?'selected':''}>فروش</option><option value="خرید" ${inv.type==='خرید'?'selected':''}>خرید</option></select></div>
+      <div class="formgroup"><label>تاریخ</label><input class="field" name="date" value="${esc(inv.date||today())}" required></div>
+      <div class="formgroup"><label>نام طرف‌حساب</label><input class="field" name="partyName" value="${esc(inv.partyName||'')}" required></div>
+      <div class="formgroup"><label>روش پرداخت</label><select class="field" name="payment"><option value="نقدی" ${inv.payment==='نقدی'?'selected':''}>نقدی</option><option value="بانک" ${inv.payment==='بانک'?'selected':''}>بانک</option><option value="چک" ${inv.payment==='چک'?'selected':''}>چک</option><option value="نسیه" ${inv.payment==='نسیه'?'selected':''}>نسیه</option></select></div>
+      <div class="formgroup"><label>مبلغ پایه</label>${amountInputHTML('base',inv.base||inv.total||0,true)}</div>
+      <div class="formgroup"><label>مبلغ مالیات</label>${amountInputHTML('tax',inv.tax||0,false)}</div>
+      <div class="formgroup"><label>مبلغ تخفیف</label>${amountInputHTML('discount',inv.discount||0,false)}</div>
+      <div class="formgroup"><label>شرح کالا / خدمات</label><input class="field" name="description" value="${esc(inv.description||'')}"></div>
+    </div>
+    <div class="actions"><button class="btn">ذخیره تغییرات فاکتور</button></div>
+  </form>`);
+}
+function saveEditedInvoice(e, id){
+  e.preventDefault();let f=FD(e);
+  const inv=db.invoices.find(x=>x.id===id);if(!inv)return;
+  const base=parseEnteredAmountToToman(f.get('base'),f.get('base_unit'));
+  const tax=parseEnteredAmountToToman(f.get('tax'),f.get('tax_unit'));
+  const discount=parseEnteredAmountToToman(f.get('discount'),f.get('discount_unit'));
+  if(Number.isNaN(base)||Number.isNaN(tax)||Number.isNaN(discount)){alert('مقادیر واردشده معتبر نیست.');return}
+  const total=Math.max(0,base+tax-discount);
+
+  // برگرداندن اثر مالی فاکتور قبلی روی طرف‌حساب و صندوق/بانک
+  const oldPaid=inv.payment!=='نسیه'&&inv.payment!=='چک';
+  const oldAcc=inv.payment==='بانک'?'bank':'drawer';
+  const oldParty=db.parties.find(p=>p.id===inv.partyId||p.name===inv.partyName);
+  if(oldParty){
+    oldParty.due=Math.max(0,(+oldParty.due||0)-(+inv.total||0));
+    if(oldPaid)oldParty.paid=Math.max(0,(+oldParty.paid||0)-(+inv.total||0));
+  }
+  if(oldPaid){
+    db.cash[oldAcc]=(+db.cash[oldAcc]||0)-(inv.type==='فروش'?+inv.total||0:-(+inv.total||0));
+  }
+
+  inv.type=f.get('type');
+  inv.date=String(f.get('date')).trim();
+  inv.partyName=String(f.get('partyName')).trim();
+  inv.payment=f.get('payment');
+  inv.base=base;inv.tax=tax;inv.discount=discount;inv.total=total;
+  inv.description=String(f.get('description')||'').trim();
+
+  // اعمال اثر جدید
+  const newPaid=inv.payment!=='نسیه'&&inv.payment!=='چک';
+  const newAcc=inv.payment==='بانک'?'bank':'drawer';
+  const newParty=db.parties.find(p=>p.id===inv.partyId||p.name===inv.partyName);
+  if(newParty){
+    newParty.due=(+newParty.due||0)+total;
+    if(newPaid)newParty.paid=(+newParty.paid||0)+total;
+  }
+  if(newPaid){
+    db.cash[newAcc]=(+db.cash[newAcc]||0)+(inv.type==='فروش'?total:-total);
+  }
+
+  const code=inv.actCode||nextActCode();inv.actCode=code;
+  recordActivity(`ویرایش فاکتور ${inv.no} (${code}) به مبلغ ${money(total)}`,'فاکتور',code,code);
+  save();closeModal();alert('فاکتور ویرایش شد · کد فعالیت: '+code);
+}
+
+/* ===== بیلان مالی ===== */
+function normalizeJalaliDate(value){let s=String(value||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/-/g,'/');let a=s.split('/').map(Number);return a.length===3&&a.every(Number.isFinite)?a:null}
+function renderBalance(){
+  let period=document.getElementById('balancePeriod')?.value||'month',now=normalizeJalaliDate(today());if(!now)return;
+  let [y,m,d]=now;let startDay=d-((new Date().getDay()+6)%7);let startKey=Date.UTC(y,m-1,startDay);
+  const inPeriod=dateStr=>{
+    let a=normalizeJalaliDate(dateStr);if(!a)return false;
+    if(period==='all')return true;
+    if(period==='year')return a[0]===y;
+    if(period==='month')return a[0]===y&&a[1]===m;
+    let key=Date.UTC(a[0],a[1]-1,a[2]);return key>=startKey&&key<startKey+7*86400000;
+  };
+  let selected=db.invoices.filter(i=>inPeriod(i.date));
+  let sales=selected.filter(i=>i.type==='فروش').reduce((n,i)=>n+(+i.total||0),0);
+  let purchases=selected.filter(i=>i.type==='خرید').reduce((n,i)=>n+(+i.total||0),0);
+  let movement=db.movements.filter(x=>inPeriod(x.date));
+  let incoming=movement.filter(x=>x.kind==='ورود').reduce((n,x)=>n+(+x.amount||0),0);
+  let outgoing=movement.filter(x=>x.kind==='خروج').reduce((n,x)=>n+(+x.amount||0),0);
+  document.getElementById('balSales').textContent=money(sales);
+  document.getElementById('balPurchases').textContent=money(purchases);
+  document.getElementById('balIn').textContent=money(incoming);
+  document.getElementById('balOut').textContent=money(outgoing);
+  document.getElementById('balNet').textContent=money(sales-purchases);
+  document.getElementById('balCount').textContent=fa(selected.length);
+  document.getElementById('balanceCaption').textContent=period==='all'?'بیلان کل دوره از ابتدای ثبت اطلاعات تا امروز':period==='year'?`گزارش سال ${fa(y)}`:period==='month'?`گزارش ماه ${fa(m)} سال ${fa(y)}`:`گزارش هفتگی از ${fa(startDay)} تا ${fa(startDay+6)} ماه ${fa(m)} سال ${fa(y)}`;
+}
+
+const PLAN_LABELS={daily:'روزمره',simple:'ساده',advanced:'پیشرفته',full:'جامع (همه امکانات)'};
+function renderPanels(){
+  if(currentUser?.role!=='mother')return;
+  document.getElementById('panelRows').innerHTML=db.panels.map(p=>`<tr><td>${esc(p.name)}</td><td><span class="tag">${esc(PLAN_LABELS[p.plan]||'ساده')}</span></td><td>${esc(p.username)}</td><td>${esc(p.date)}</td><td><span class="tag">فعال</span></td><td><button class="btn small secondary" onclick="changePanelPlan('${p.id}')">تغییر نسخه</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">هنوز حسابی ساخته نشده است.</td></tr>';
+}
+function changePanelPlan(id){const p=db.panels.find(x=>x.id===id);if(!p)return;openModal('تغییر نسخه حساب زیرمجموعه',`<form onsubmit="savePanelPlan(event,'${id}')"><div class="formgroup"><label>نسخه جدید</label><select class="field" name="plan"><option value="daily" ${p.plan==='daily'?'selected':''}>روزمره (مالی شخصی)</option><option value="simple" ${p.plan==='simple'?'selected':''}>ساده (کسب‌وکار کوچک)</option><option value="advanced" ${p.plan==='advanced'?'selected':''}>پیشرفته (حسابداری کامل)</option><option value="full" ${p.plan==='full'?'selected':''}>جامع (همه امکانات)</option></select></div><div class="actions"><button class="btn">ذخیره نسخه</button></div></form>`)}
+async function savePanelPlan(e,id){e.preventDefault();const p=db.panels.find(x=>x.id===id);if(!p)return;const plan=String(FD(e).get('plan')||'');if(!['daily','simple','advanced','full'].includes(plan)){alert('نسخه انتخابی معتبر نیست.');return}const {data,error}=await sb.functions.invoke('update-subaccount-plan',{body:{user_id:id,plan}});if(error||!data?.ok){alert('تغییر نسخه در سرور انجام نشد: '+(data?.error||error?.message||'خطای نامشخص'));return}p.plan=plan;recordActivity('نسخه حساب '+p.name+' به '+(PLAN_LABELS[plan]||plan)+' تغییر کرد','مدیریت پنل');await save();closeModal();alert('نسخه حساب زیرمجموعه با موفقیت تغییر کرد.')}
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openPanelModal(){if(currentUser?.role!=='mother'){alert('فقط حساب مادر می‌تواند حساب زیرمجموعه بسازد.');return}openModal('ساخت حساب زیرمجموعه',`<form onsubmit="savePanel(event)"><div class="formgroup"><label>نام حساب / کسب‌وکار</label><input class="field" name="name" required></div><div class="formgroup"><label>نام کاربری</label><input class="field" name="username" pattern="[A-Za-z0-9._-]{3,30}" autocomplete="off" required><div class="hint">۳ تا ۳۰ کاراکتر انگلیسی، بدون فاصله</div></div><div class="formgroup"><label>رمز عبور</label><input class="field" name="password" type="password" minlength="8" autocomplete="new-password" required></div><div class="formgroup"><label>نسخه حساب</label><select class="field" name="plan" required><option value="daily">روزمره (مالی شخصی)</option><option value="simple" selected>ساده (کسب‌وکار کوچک)</option><option value="advanced">پیشرفته (حسابداری کامل)</option><option value="full">جامع (همه امکانات: شخصی + کسب‌وکار + حسابداری کامل)</option></select></div><div class="actions"><button class="btn">ساخت حساب</button></div></form>`)}
+async function savePanel(e){e.preventDefault();if(currentUser?.role!=='mother'){alert('اجازه ساخت حساب ندارید.');return}const f=FD(e),name=String(f.get('name')).trim(),username=String(f.get('username')).trim().toLowerCase(),password=String(f.get('password')),plan=String(f.get('plan')||'simple');if(!['daily','simple','advanced','full'].includes(plan)){alert('نسخه انتخابی معتبر نیست.');return}if(!/^[a-z0-9._-]{3,30}$/.test(username)||password.length<8){alert('نام کاربری باید ۳ تا ۳۰ کاراکتر انگلیسی و رمز حداقل ۸ کاراکتر باشد.');return}const {data,error}=await sb.functions.invoke('create-subaccount',{body:{name,username,password,plan}});if(error||!data?.ok){alert('ساخت حساب نیازمند نصب تابع امن create-subaccount در Supabase است. '+(data?.error||error?.message||''));return}db.panels.push({id:data.user_id,name,username,plan,date:today()});recordActivity('حساب زیرمجموعه '+name+' ساخته شد','مدیریت پنل');await save();closeModal();alert('حساب ساخته شد. نام کاربری و رمز را به کاربر بدهید.')}
+function applyPanelMode(){document.querySelectorAll('.nav button').forEach(b=>{let hide=(b.dataset.page==='panels'&&currentUser?.role!=='mother')||(currentUser?.role==='subaccount'&&!canAccessPage(b.dataset.page));b.style.display=hide?'none':'';});document.querySelectorAll('.mode-advanced').forEach(x=>x.style.display=(currentUser?.role==='mother'||['advanced','full'].includes(currentUser?.plan))?'':'none');}
+
+/* ===== جریان مکالمه‌ای ثبت ===== */
+const flows={
+ invoice:{start:'می‌خواهید فاکتور فروش ثبت کنید یا خرید؟',steps:['type','party','date','description','amount','tax','discount','payment','stock'],title:'فاکتور'},
+ expense:{start:'این هزینه بابت چیست؟',steps:['category','amount','account','date'],title:'هزینه'},
+ receive:{start:'از کدام مشتری پول دریافت کردید؟',steps:['party','amount','account','date'],title:'دریافت از مشتری'},
+ pay:{start:'به کدام تأمین‌کننده پرداخت کردید؟',steps:['party','amount','account','date'],title:'پرداخت به تأمین‌کننده'}
+};
+function resetChat(){document.getElementById('chatWindow').innerHTML='';document.getElementById('answerArea').innerHTML='';flow=null;answers={};bot('سلام! من دستیار حسابداری شما هستم. چه کاری انجام دهیم؟');showStartChoices()}
+function bot(t){let d=document.createElement('div');d.className='bubble bot';d.innerHTML=esc(t)+`<span class="time">${new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}</span>`;document.getElementById('chatWindow').appendChild(d);scrollChat()}
+function user(t){let d=document.createElement('div');d.className='bubble user';d.textContent=t;document.getElementById('chatWindow').appendChild(d);scrollChat()}
+function scrollChat(){let w=document.getElementById('chatWindow');w.scrollTop=w.scrollHeight}
+function choiceCard(items,cb){let a=document.getElementById('answerArea');a.innerHTML='<div class="answer-card"><b>یکی از گزینه‌ها را انتخاب کنید</b><div class="choices">'+items.map(x=>`<button class="choice" data-v="${esc(x.v)}">${esc(x.t)}</button>`).join('')+'</div></div>';a.querySelectorAll('button').forEach(b=>b.onclick=()=>{a.innerHTML='';cb(b.dataset.v)})}
+function startFlow(type){flow=type;answers={};step=0;cs(type);showPage('chat');document.getElementById('chatWindow').innerHTML='';document.getElementById('answerArea').innerHTML='';bot(flows[type].start);ask()}
+function ask(){
+  while(step<flows[flow].steps.length&&pre(flows[flow].steps[step]))step++;
+  if(step>=flows[flow].steps.length){preview();return}
+  let key=flows[flow].steps[step];let q='',opts=null,html='';
+  const parties=db.parties.filter(p=>flow==='pay'?p.type!=='customer':p.type!=='supplier');
+  let partyOpts=parties.map(p=>({t:p.name,v:p.id}));
+  if(key==='type'){q='فاکتور فروش است یا خرید؟';opts=[{t:'فروش',v:'فروش'},{t:'خرید',v:'خرید'}]}
+  else if(key==='party'){q=flow==='pay'?'به کدام تأمین‌کننده پرداخت کردید؟':flow==='receive'?'از کدام مشتری دریافت کردید؟':answers.type==='خرید'?'فروشنده / تأمین‌کننده کیست؟':'مشتری کیست؟';opts=partyOpts.concat([{t:'＋ طرف‌حساب جدید',v:'__new'}])}
+  else if(key==='date'){q='تاریخ این عملیات؟';html=`<input class="field" name="val" value="${today()}" placeholder="مثلاً ۱۴۰۵/۰۹/۱۱">`}
+  else if(key==='description'){q=answers.type==='خرید'?'شرح کالای خریداری‌شده یا خدمات دریافت‌شده چیست؟':'شرح کالای فروخته‌شده یا خدمات ارائه‌شده چیست؟';html='<textarea class="field" name="val" rows="3" placeholder="مثلاً خرید ۵ عدد صندلی اداری یا ارائه خدمات"></textarea>'}
+  else if(key==='amount'){q='مبلغ کل چقدر است؟ واحد (تومان یا ریال) را انتخاب کنید:';html=amountInputHTML('val',0,true)}
+  else if(key==='tax'){q='مالیات بر ارزش افزوده چند درصد باشد؟';opts=[{t:'۱۰ درصد',v:'10'},{t:'بدون مالیات',v:'0'},{t:'درصد دلخواه وارد می‌کنم',v:'custom'}]}
+  else if(key==='taxRate'){q='درصد مالیات بر ارزش افزوده را وارد کنید';html='<input class="field" name="val" type="number" min="0" max="100" step="0.01" placeholder="مثلاً ۹٪ یا ۱۲٪">'}
+  else if(key==='discount'){q='تخفیف دارد؟';opts=[{t:'بله',v:'yes'},{t:'خیر',v:'no'}]}
+  else if(key==='payment'){q='چطور پرداخت شد؟';opts=[{t:'نقدی',v:'نقدی'},{t:'کارت به کارت / بانک',v:'بانک'},{t:'چک',v:'چک'},{t:'نسیه / بعداً پرداخت می‌کند',v:'نسیه'}]}
+  else if(key==='stock'){q='خرید برای انبار است یا هزینه؟';opts=[{t:'کالا برای انبار',v:'انبار'},{t:'هزینه جاری',v:'هزینه'}]}
+  else if(key==='category'){q='این هزینه بابت چیست؟';opts=['اجاره','حقوق','خرید روزانه','آب و برق','متفرقه'].map(x=>({t:x,v:x}))}
+  else if(key==='account'){q='پول از کجا پرداخت / به کجا دریافت شد؟';opts=[{t:db.cash.drawerName||'صندوق نقدی',v:'صندوق'},{t:db.cash.bankName||'حساب بانکی',v:'بانک'}]}
+  else if(key==='checkno'){q='شماره چک را وارد کنید';html='<input class="field" name="val" placeholder="شماره چک">'}
+  else if(key==='bankname'){q='نام بانک چک چیست؟';html='<input class="field" name="val" placeholder="مثلاً ملت">'}
+  else if(key==='duedate'){q='تاریخ سررسید چک؟';html=`<input class="field" name="val" value="${today()}">`}
+  else if(key==='discountAmount'){q='مبلغ تخفیف چقدر است؟ واحد را انتخاب کنید:';html=amountInputHTML('val',0,true)}
+  if(!q){preview();return}
+  bot(q);
+  let a=document.getElementById('answerArea');
+  a.innerHTML=`<div class="answer-card"><label>${q}</label>${html?html:''}${opts?'<div class="choices">'+opts.map(o=>`<button class="choice" data-v="${esc(o.v)}">${esc(o.t)}</button>`).join('')+'</div>':''}<div class="actions"><button class="btn secondary small" id="dontKnow">نمی‌دانم</button>${html?'<button class="btn small" id="submitVal">ثبت پاسخ</button>':''}</div></div>`;
+  a.querySelectorAll('.choice').forEach(b=>b.onclick=()=>answer(key,b.dataset.v,b.textContent));
+  let dk=a.querySelector('#dontKnow');dk.onclick=()=>answer(key,defaultFor(key),'نمی‌دانم');
+  let sbBtn=a.querySelector('#submitVal');
+  if(sbBtn)sbBtn.onclick=()=>{
+    let inp=a.querySelector('[name=val]');
+    let v=inp.value.trim();
+    if(!v){alert('لطفاً مقدار را وارد کنید.');return}
+    if(key==='amount'||key==='discountAmount'){
+      const u=a.querySelector('[name=val_unit]')?.value||'toman';
+      const toman=parseEnteredAmountToToman(v,u);
+      if(Number.isNaN(toman)){alert('مبلغ معتبر وارد کنید.');return}
+      answer(key,String(toman),fa(v)+' '+(u==='rial'?'ریال':'تومان'));
+      return;
+    }
+    if(key==='taxRate'&&(Number(v)<0||Number(v)>100)){alert('درصد مالیات باید بین صفر تا ۱۰۰ باشد.');return}
+    answer(key,v,v);
+  };
+}
+function defaultFor(k){return ({date:today(),description:'',tax:'0',taxRate:'10',discount:'no',payment:'نقدی',stock:'هزینه',account:'صندوق',category:'متفرقه',amount:'0',party:''})[k]??''}
+function answer(key,val,label){
+  if(key==='party'&&val==='__new'){openModal('طرف‌حساب جدید',`<form onsubmit="newPartyFromChat(event)"><div class="formgroup"><label>نام</label><input class="field" name="name" required></div><div class="formgroup"><label>تلفن</label><input class="field" name="phone"></div><div class="actions"><button class="btn">افزودن و انتخاب</button></div></form>`);return}
+  if(key==='party'){let p=db.parties.find(x=>x.id===val);answers.partyId=val;answers.partyName=p?.name||val}else answers[key]=val;
+  user(label||val);document.getElementById('answerArea').innerHTML='';step++;
+  let steps=flows[flow].steps;
+  if(key==='tax'&&val==='custom'){steps.splice(step,0,'taxRate')}
+  if(key==='discount'&&val==='yes'){steps.splice(step,0,'discountAmount')}
+  if(key==='payment'&&val==='چک'){steps.splice(step,0,'checkno','bankname','duedate')}
+  if(step>=steps.length)preview();else ask();
+}
+function newPartyFromChat(e){e.preventDefault();let f=FD(e),p={id:uid(),name:f.get('name'),phone:f.get('phone'),type:answers.type==='خرید'?'supplier':'customer',due:0,paid:0};db.parties.push(p);save();closeModal();answers.partyId=p.id;answers.partyName=p.name;user('طرف‌حساب جدید: '+p.name);step++;ask()}
+function parseFreeText(){let el=document.getElementById('freeText'),s=el.value.trim();if(!s)return;let n=s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).match(/\d[\d,]*/);user(s);el.value='';if(!flow){let t=s.includes('هزینه')?'expense':s.includes('پرداخت')?'pay':s.includes('دریافت')?'receive':'invoice';startFlow(t);return}let key=flows[flow].steps[step];if(key==='amount'&&n){answer(key,n[0].replace(/,/g,''),s)}else if(key==='party'){let p=db.parties.find(p=>s.includes(p.name));if(p)answer(key,p.id,p.name);else bot('نام طرف‌حساب را از گزینه‌های زیر انتخاب کنید یا اول آن را اضافه کنید.')}else if(key==='description'){answer(key,s,s)}else if(key==='taxRate'&&n){let rate=Number(n[0].replace(/,/g,''));if(rate>=0&&rate<=100)answer(key,String(rate),s);else bot('درصد مالیات باید بین صفر تا ۱۰۰ باشد.')}else if(key==='date'){answer(key,s,s)}else if(key==='category'){let c=['اجاره','حقوق','آب و برق','متفرقه'].find(x=>s.includes(x));if(c)answer(key,c,c);else bot('لطفاً یکی از دسته‌بندی‌ها را انتخاب کنید.')}else bot('متوجه نشدم؛ لطفاً یکی از گزینه‌ها را انتخاب کنید.')}
+
+function preview(){
+  document.getElementById('answerArea').innerHTML='';
+  let type=flow==='invoice'?(answers.type||'فروش'):flows[flow].title;
+  let amount=+answers.amount||0,taxRate=answers.tax==='custom'?(+answers.taxRate||0):(+answers.tax||0),tax=flow==='invoice'?Math.round(amount*taxRate/100):0,discount=+answers.discountAmount||0,total=Math.max(0,amount+tax-discount);
+  answers.taxAmount=tax;answers.total=total;
+  let details=flow==='invoice'
+    ? `نوع: ${type}<br>طرف‌حساب: ${esc(answers.partyName||'—')}<br>شرح: ${esc(answers.description||'—')}<br>روش پرداخت: ${esc(answers.payment||'نقدی')}<br>مالیات بر ارزش افزوده (${fa(taxRate)}٪): ${money(tax)}<br>تخفیف: ${money(discount)}<br>مبلغ نهایی: <b>${money(total)}</b>`
+    : flow==='expense'
+    ? `دسته هزینه: ${esc(answers.category)}<br>پرداخت از: ${esc(answers.account)}<br>مبلغ: <b>${money(amount)}</b>`
+    : `طرف‌حساب: ${esc(answers.partyName||'—')}<br>حساب: ${esc(answers.account||'صندوق')}<br>مبلغ: <b>${money(amount)}</b>`;
+  bot('اطلاعات را بررسی کنید. اگر درست است، ثبت نهایی را بزنید.');
+  document.getElementById('answerArea').innerHTML=`<div class="answer-card"><h3 style="margin:0 0 10px">پیش‌نمایش ${type}</h3><div style="line-height:2;font-size:13px">${details}<br>تاریخ: ${esc(answers.date||today())}</div><div class="actions"><button class="btn" onclick="commitFlow()">تأیید و ثبت</button><button class="btn outline" onclick="editFlow()">ویرایش</button></div></div>`;
+}
+function editFlow(){step=Math.max(0,step-1);ask()}
+
+function commitFlow(){
+  let a=answers,amount=+a.amount||0,code=nextActCode();
+  if(flow==='invoice'){
+    let isSale=a.type==='فروش',paid=a.payment!=='نسیه',cashAccount=a.payment==='بانک'?'bank':'drawer';
+    if(paid&&!['چک'].includes(a.payment)&&db.cash[cashAccount]<0){alert('موجودی نامعتبر است');return}
+    let inv={id:uid(),actCode:code,no:'F-'+String(db.seq++).padStart(5,'0'),date:a.date||today(),type:a.type,partyName:a.partyName||'طرف‌حساب',partyId:a.partyId,description:a.description||'',taxRate:a.tax==='custom'?(+a.taxRate||0):(+a.tax||0),total:a.total||amount,base:amount,tax:a.taxAmount||0,discount:+a.discountAmount||0,payment:a.payment||'نقدی',stock:a.stock||'',checkno:a.checkno,bankname:a.bankname,duedate:a.duedate,finalized:false};
+    db.invoices.push(inv);
+    let p=db.parties.find(x=>x.id===a.partyId);
+    if(p){p.due=(+p.due||0)+inv.total;if(paid)p.paid=(+p.paid||0)+inv.total;}
+    if(paid&&a.payment!=='چک'){
+      let delta=isSale?inv.total:-inv.total;
+      db.cash[cashAccount]+=delta;
+      db.movements.push({id:uid(),actCode:code,date:inv.date,note:(isSale?'فروش به ':'خرید از ')+inv.partyName,account:cashAccount,amount:inv.total,kind:isSale?'ورود':'خروج'});
+    }
+    recordActivity(`${a.type} ${inv.no} به مبلغ ${money(inv.total)} ثبت شد`,'فاکتور',code,code);
+    bot(`فاکتور ${inv.no} با کد فعالیت ${code} ثبت شد. می‌توانید آن را چاپ، ویرایش یا با رمز ثبت نهایی کنید.`);
+    save();
+    let last=db.invoices[db.invoices.length-1];
+    document.getElementById('answerArea').innerHTML=`<div class="answer-card"><b>فاکتور ثبت شد ✓</b><div class="act-code" style="margin:6px 0">${esc(code)}</div><p>${esc(last.no)} · ${money(last.total)}</p><button class="btn" onclick="openFinalizeInvoicesModal(['${last.id}'])">ثبت نهایی رمزدار</button> <button class="btn secondary" onclick="printInvoice('${last.id}')">چاپ / ذخیره PDF</button> <button class="btn outline" onclick="resetChat()">عملیات جدید</button></div>`;
+  }else if(flow==='expense'){
+    let acc=a.account==='بانک'?'bank':'drawer';
+    if(db.cash[acc]<amount){alert('موجودی کافی نیست. ابتدا موجودی را افزایش دهید.');return}
+    db.cash[acc]-=amount;
+    db.movements.push({id:uid(),actCode:code,date:a.date||today(),note:'هزینه '+a.category,account:acc,amount,kind:'خروج'});
+    recordActivity(`هزینه ${a.category} به مبلغ ${money(amount)} ثبت شد`,'هزینه',code,code);
+    bot(`هزینه با کد فعالیت ${code} ثبت شد.`);
+    save();
+    document.getElementById('answerArea').innerHTML=`<div class="answer-card"><b>ثبت شد ✓</b> <span class="act-code">${esc(code)}</span><div style="margin-top:10px"><button class="btn secondary" onclick="resetChat()">عملیات جدید</button></div></div>`;
+  }else{
+    let acc=a.account==='بانک'?'bank':'drawer',p=db.parties.find(x=>x.id===a.partyId);
+    if(flow==='pay'&&db.cash[acc]<amount){alert('موجودی کافی نیست.');return}
+    if(flow==='receive'){
+      db.cash[acc]+=amount;if(p)p.paid=(+p.paid||0)+amount;
+      db.movements.push({id:uid(),actCode:code,date:a.date||today(),note:'دریافت از '+(p?.name||a.partyName),account:acc,amount,kind:'ورود'});
+    }else{
+      db.cash[acc]-=amount;if(p)p.paid=(+p.paid||0)+amount;
+      db.movements.push({id:uid(),actCode:code,date:a.date||today(),note:'پرداخت به '+(p?.name||a.partyName),account:acc,amount,kind:'خروج'});
+    }
+    recordActivity(`${flows[flow].title} ${money(amount)} ثبت شد`,'تراکنش',code,code);
+    bot(`عملیات با کد فعالیت ${code} ثبت شد.`);
+    save();
+    document.getElementById('answerArea').innerHTML=`<div class="answer-card"><b>ثبت شد ✓</b> <span class="act-code">${esc(code)}</span><div style="margin-top:10px"><button class="btn secondary" onclick="resetChat()">عملیات جدید</button></div></div>`;
+  }
+  flow=null;
+}
+
+function printInvoice(id){
+  let i=db.invoices.find(x=>x.id===id);if(!i)return;
+  const code=i.actCode||i.no||'—';
+  document.getElementById('printContent').innerHTML=`<div style="font-family:Vazirmatn,Tahoma;padding:35px;color:#172b24" dir="rtl"><div style="display:flex;justify-content:space-between;border-bottom:2px solid #167a58;padding-bottom:15px"><div><h1>فاکتور ${esc(i.type)}</h1><p>حساب‌یار ${i.finalized?'· <b>ثبت نهایی‌شده</b>':'· پیش‌نویس'}</p></div><div>شماره: <b>${esc(i.no)}</b><br>کد فعالیت / رسید: <b>${esc(code)}</b><br>تاریخ: ${esc(i.date)}</div></div><p style="margin-top:25px">طرف حساب: <b>${esc(i.partyName)}</b></p><p>شرح کالا / خدمات: <b>${esc(i.description||'—')}</b></p><p>درصد مالیات بر ارزش افزوده: ${esc(String(i.taxRate??0))}٪</p><table style="width:100%;border-collapse:collapse;margin-top:25px"><tr><th style="border:1px solid #ddd;padding:12px">شرح</th><th style="border:1px solid #ddd;padding:12px">مبلغ</th></tr><tr><td style="border:1px solid #ddd;padding:12px">${esc(i.description|| (i.type+' کالا / خدمات'))}</td><td style="border:1px solid #ddd;padding:12px">${money(i.base)}</td></tr><tr><td style="border:1px solid #ddd;padding:12px">مالیات</td><td style="border:1px solid #ddd;padding:12px">${money(i.tax)}</td></tr><tr><td style="border:1px solid #ddd;padding:12px">تخفیف</td><td style="border:1px solid #ddd;padding:12px">${money(i.discount)}</td></tr><tr><td style="border:1px solid #ddd;padding:12px"><b>مبلغ نهایی</b></td><td style="border:1px solid #ddd;padding:12px"><b>${money(i.total)}</b></td></tr></table><p>روش پرداخت: ${esc(i.payment)}</p><p style="margin-top:60px">مهر و امضا فروشنده: ......................... &nbsp;&nbsp; امضای خریدار: .........................</p></div>`;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('invoicePrint').classList.add('active');setTimeout(()=>window.print(),100);
+}
+
+function firstRun(){
+  if(db.setupDone)return;
+  openModal('شروع کار | موجودی اولیه',`<p class="hint">برای اینکه محاسبه موجودی درست باشد، مبلغ اولیه صندوق و بانک را وارد کنید. می‌توانید واحد را روی تومان یا ریال بگذارید.</p>
+  <form onsubmit="setupInitial(event)">
+    <div class="formgrid">
+      <div class="formgroup"><label>موجودی اولیه ${esc(db.cash.drawerName||'صندوق')}</label>${amountInputHTML('drawer',0,true)}</div>
+      <div class="formgroup"><label>موجودی اولیه ${esc(db.cash.bankName||'بانک')}</label>${amountInputHTML('bank',0,true)}</div>
+    </div>
+    <div class="actions"><button class="btn">شروع حسابداری</button></div>
+  </form>`);
+}
+function setupInitial(e){
+  e.preventDefault();let f=FD(e);
+  const dVal=parseEnteredAmountToToman(f.get('drawer'),f.get('drawer_unit'));
+  const bVal=parseEnteredAmountToToman(f.get('bank'),f.get('bank_unit'));
+  if(Number.isNaN(dVal)||Number.isNaN(bVal)){alert('مبلغ معتبر وارد کنید.');return}
+  db.cash.drawer=dVal;db.cash.bank=bVal;db.setupDone=true;
+  if(db.cash.drawer){const c=nextActCode();db.movements.push({id:uid(),actCode:c,date:today(),note:'موجودی اولیه',account:'drawer',amount:db.cash.drawer,kind:'ورود'})}
+  if(db.cash.bank){const c=nextActCode();db.movements.push({id:uid(),actCode:c,date:today(),note:'موجودی اولیه',account:'bank',amount:db.cash.bank,kind:'ورود'})}
+  const act=recordActivity('موجودی اولیه ثبت شد','صندوق و بانک');
+  save();closeModal();alert('موجودی اولیه ثبت شد · کد فعالیت: '+act.code);
+}
+
+/* ===== حسابداری پیشرفته ===== */
+const $=id=>document.getElementById(id),m0=n=>fa(toDisplayVal(n||0)),tr=(...c)=>'<tr>'+c.map(x=>`<td>${x}</td>`).join('')+'</tr>',tbl=(h,r)=>`<div class="tablewrap"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r||`<tr><td colspan="${h.length}" class="empty">موردی ثبت نشده است.</td></tr>`}</tbody></table></div>`;
+const DEF=[['1100','صندوق','A'],['1110','بانک','A'],['1200','اسناد دریافتنی (چک)','A'],['1300','حساب‌های دریافتنی','A'],['1400','مالیات ارزش افزوده خرید','A'],['1500','موجودی کالا','A'],['1600','دارایی‌های ثابت','A'],['1690','استهلاک انباشته','A'],['2100','حساب‌های پرداختنی','L'],['2200','اسناد پرداختنی (چک)','L'],['2300','مالیات ارزش افزوده فروش','L'],['3100','سرمایه / جاری شرکا','E'],['4100','فروش','R'],['4200','تخفیفات فروش','R'],['5100','بهای تمام‌شده کالای فروش‌رفته','X'],['6100','هزینه اجاره','X'],['6200','هزینه حقوق','X'],['6300','هزینه آب و برق','X'],['6400','هزینه خرید روزانه','X'],['6500','هزینه متفرقه','X'],['6600','هزینه استهلاک','X']];
+const EXPCODE={'اجاره':'6100','حقوق':'6200','آب و برق':'6300','خرید روزانه':'6400','متفرقه':'6500'},TYPEN={A:'دارایی',L:'بدهی',E:'سرمایه',R:'درآمد',X:'هزینه'};
+const NEWACC=[['1310','دریافتنی ارزی','A'],['2110','پرداختنی ارزی','L'],['2400','حقوق پرداختنی','L'],['2410','بیمه پرداختنی','L'],['2420','مالیات حقوق پرداختنی','L'],['4300','سود ناشی از تغییر نرخ ارز','R'],['6210','هزینه بیمه سهم کارفرما','X'],['6700','زیان ناشی از تغییر نرخ ارز','X']];
+let advTab='journal',RP={from:'',to:''},ledAcc='1100',stkSel='';
+const TABS={journal:'دفتر روزنامه',ledger:'دفتر کل / معین',reports:'گزارش‌های مالی',cheques:'چک‌ها',stock:'انبار و کاردکس',assets:'دارایی ثابت',analysis:'بودجه و سن بدهی',settings:'تنظیمات و حسابرسی',payroll:'حقوق و دستمزد',fx:'چند ارز'};
+function A(){
+  let a=db.acc;
+  if(!a)a=db.acc={coa:DEF.map(x=>x.slice()),j:[],chq:[],items:[],sm:[],assets:[],bud:{},aud:[],set:{lock:'',cost:'avg'},seq:1};
+  if(!a.emp){a.emp=[];a.pay=[];a.fx=[];a.wh=[{id:'w0',name:'انبار اصلی'}];a.set.rates={USD:0,EUR:0};a.set.pr={ie:7,ir:23,ex:0,tax:0};NEWACC.forEach(c=>{if(!a.coa.some(x=>x[0]===c[0]))a.coa.push(c.slice())});a.coa.sort((x,y)=>x[0].localeCompare(y[0]))}
+  return a;
+}
+const DK=s=>{let a=normalizeJalaliDate(s);return a?a[0]*10000+a[1]*100+a[2]:0},DN=s=>{let a=normalizeJalaliDate(s);return a?a[0]*365+(a[1]<=6?(a[1]-1)*31:186+(a[1]-7)*30)+a[2]:0};
+const typeOf=c=>(A().coa.find(x=>x[0]===c)||[0,0,'X'])[2],an=c=>{let a=A().coa.find(x=>x[0]===c);return c+' - '+(a?esc(a[1]):'؟')},nat=(c,b)=>'AX'.includes(typeOf(c))?b.dr-b.cr:b.cr-b.dr;
+function log(t){const act=recordActivity(t,'حسابداری پیشرفته');A().aud.push({t:new Date().toLocaleString('fa-IR'),u:currentUser?.email||currentUser?.role||'—',a:t+' ['+act.code+']'})}
+const locked=d=>{let l=A().set.lock;return l&&DK(d)<=DK(l)};
+function jPush(date,desc,ls){let a=A(),j={id:uid(),no:'M-'+a.seq++,date,desc,lines:ls.filter(l=>l[1]||l[2]).map(l=>({acc:l[0],dr:Math.round(l[1]||0),cr:Math.round(l[2]||0)}))};a.j.push(j);return j}
+function autoE(){let E=[],n=1,add=(date,desc,ls,ref)=>E.push({id:'a'+n,no:'A-'+n++,date,desc,lines:ls.filter(l=>l[1]||l[2]).map(l=>({acc:l[0],dr:l[1]||0,cr:l[2]||0})),auto:1,ref});
+db.invoices.forEach(i=>{let s=i.type==='فروش',b=+i.base||0,t=+i.tax||0,d=+i.discount||0,T=+i.total||0,cp={'نقدی':'1100','بانک':'1110','چک':s?'1200':'2200','نسیه':s?'1300':'2100'}[i.payment]||'1100';
+if(s)add(i.date,'فاکتور فروش '+i.no+' - '+i.partyName,[[cp,T],['4200',d],['4100',0,b],['2300',0,t]],i.id);else add(i.date,'فاکتور خرید '+i.no+' - '+i.partyName,[[i.stock==='انبار'?'1500':'6400',b-d],['1400',t],[cp,0,T]],i.id)});
+db.movements.forEach(m=>{m.id=m.id||uid();let nt=String(m.note||''),isIn=m.kind==='ورود',a=+m.amount||0;if(m.skip||/^(فروش به|خرید از) /.test(nt))return;let c=m.account==='bank'?'1110':'1100',cp=m.cp||(nt.startsWith('هزینه ')?EXPCODE[nt.slice(6)]||'6500':nt.startsWith('دریافت از ')?'1300':nt.startsWith('پرداخت به ')?'2100':isIn?'3100':'6500');add(m.date,nt,isIn?[[c,a],[cp,0,a]]:[[cp,a],[c,0,a]],m.id)});
+A().chq.filter(c=>c.status==='returned').forEach(c=>add(c.sdate,'برگشت چک '+c.no+' - '+c.party,c.kind==='recv'?[['1300',c.amt],['1200',0,c.amt]]:[['2200',c.amt],['2100',0,c.amt]],c.id));
+let S=stock();A().items.forEach(it=>S[it.id].rows.filter(r=>r.x.t==='out').forEach(r=>add(r.x.date,'بهای تمام‌شده خروج '+it.name,[['5100',Math.round(r.cost)],['1500',0,Math.round(r.cost)]],r.x.id)));return E}
+const allE=()=>autoE().concat(A().j);
+function bal(f,t){let B={};allE().forEach(e=>{let k=DK(e.date);if(f&&k<f||t&&k>t)return;e.lines.forEach(l=>{let b=B[l.acc]=B[l.acc]||{dr:0,cr:0};b.dr+=l.dr;b.cr+=l.cr})});return B}
+const whq=(it,w)=>A().sm.reduce((s,x)=>x.item!==it||(x.w||'w0')!==w?s:s+(x.t==='in'||x.t==='xin'?x.q:-x.q),0);
+function stock(){let S=A(),r={};S.items.forEach(it=>{let L=[],rows=[],q=0,v=0;S.sm.filter(x=>x.item===it.id&&(x.t==='in'||x.t==='out')).sort((a,b)=>DK(a.date)-DK(b.date)).forEach(x=>{if(x.t==='in'){L.push({q:x.q,c:x.c});q+=x.q;v+=x.q*x.c;rows.push({x,cost:x.q*x.c,bal:q,val:v})}else{let need=x.q,c=0,m=S.set.cost;if(m==='avg')c=need*(q?v/q:0);else while(need>0&&L.length){let l=m==='fifo'?L[0]:L[L.length-1],u=Math.min(l.q,need);c+=u*l.c;l.q-=u;need-=u;if(!l.q)m==='fifo'?L.shift():L.pop()}q-=x.q;v-=c;rows.push({x,cost:c,bal:q,val:v})}});r[it.id]={rows,q,v}});return r}
+function syncChq(){let a=A();db.invoices.filter(i=>i.payment==='چک'&&!a.chq.some(c=>c.inv===i.id)).forEach(i=>a.chq.push({id:uid(),inv:i.id,kind:i.type==='فروش'?'recv':'pay',no:i.checkno||'—',bank:i.bankname||'',due:i.duedate||i.date,amt:+i.total||0,pid:i.partyId,party:i.partyName,status:'pending'}))}
+function advRender(){if(!$('advBody'))return;let p=normalizeJalaliDate(today());if(!RP.to)RP.to=p.join('/');if(!RP.from)RP.from=p[0]+'/1/1';syncChq();$('advTabs').innerHTML=Object.keys(TABS).filter(tabOK).map(k=>`<button class="btn ${k===advTab?'':'outline'} small" onclick="advTab='${k}';advRender()">${TABS[k]}</button>`).join('');$('advBody').innerHTML=VIEW[advTab]()}
+const filt=()=>`<div class="toolbar no-print"><span class="sub" style="align-self:center">از</span><input class="field" style="max-width:140px" value="${RP.from}" onchange="RP.from=this.value;advRender()"><span class="sub" style="align-self:center">تا</span><input class="field" style="max-width:140px" value="${RP.to}" onchange="RP.to=this.value;advRender()"></div>`;
+
+const VIEW={
+journal(){
+  let f=DK(RP.from),t=DK(RP.to);
+  let rows=allE().filter(e=>DK(e.date)>=f&&DK(e.date)<=t).sort((a,b)=>DK(b.date)-DK(a.date)).slice(0,300).map(e=>tr(e.no,e.date,esc(e.desc)+(e.voided?' <span class="tag bad">باطل‌شده</span>':'')+(e.rev?' <span class="tag warn">سند ابطال</span>':''),e.lines.map(l=>an(l.acc)+' : '+(l.dr?'بد '+m0(l.dr):'بس '+m0(l.cr))).join('<br>'),m0(e.lines.reduce((s,l)=>s+l.dr,0)),e.auto?'<span class="tag">خودکار از عملیات</span>':e.voided||e.rev?'—':`<button class="btn small outline" onclick="jVoid('${e.id}')">ابطال</button> <button class="btn small outline" onclick="jVoid('${e.id}',1)">اصلاح</button>`)).join('');
+  return `<div class="toolbar no-print"><button class="btn" onclick="jForm()">＋ سند دستی جدید</button> <button class="btn secondary" onclick="xferForm()">انتقال صندوق ↔ بانک</button> <button class="btn secondary" onclick="cashCount()">شمارش روزانه صندوق</button></div>${filt()}`+tbl(['شماره','تاریخ','شرح','آرتیکل‌ها','مبلغ','عملیات'],rows);
+},
+ledger(){
+  let f=DK(RP.from),t=DK(RP.to),o=0,run=0,rows='',E=allE().map(e=>({e,k:DK(e.date)})).sort((a,b)=>a.k-b.k);
+  E.forEach(({e,k})=>e.lines.filter(l=>l.acc===ledAcc).forEach(l=>{if(k<f)o+=nat(ledAcc,l)}));run=o;
+  E.forEach(({e,k})=>e.lines.filter(l=>l.acc===ledAcc).forEach(l=>{if(k<f||k>t)return;run+=nat(ledAcc,l);rows+=tr(e.date,e.no,esc(e.desc),m0(l.dr),m0(l.cr),m0(run))}));
+  return `<div class="toolbar no-print"><select class="field" style="max-width:300px" onchange="ledAcc=this.value;advRender()">${A().coa.map(c=>`<option value="${c[0]}" ${c[0]===ledAcc?'selected':''}>${c[0]} - ${esc(c[1])}</option>`).join('')}</select></div>${filt()}<div class="balancebox">${an(ledAcc)} · مانده ابتدای دوره: <b>${m0(o)}</b> · مانده پایان: <b>${m0(run)}</b></div>`+tbl(['تاریخ','سند','شرح','بدهکار','بستانکار','مانده'],rows);
+},
+reports(){
+  let T=DK(RP.to),B0=bal(0,T),B=bal(DK(RP.from),T),D=0,C=0,r1='';
+  A().coa.forEach(c=>{let b=B0[c[0]];if(!b)return;let n=b.dr-b.cr;D+=n>0?n:0;C+=n<0?-n:0;r1+=tr(c[0],esc(c[1]),n>0?m0(n):'—',n<0?m0(-n):'—')});
+  let sec=(ty,Bx)=>{let s=0,r='';A().coa.filter(c=>c[2]===ty&&Bx[c[0]]).forEach(c=>{let v=nat(c[0],Bx[c[0]]);s+=v;r+=tr(an(c[0]),m0(v))});return{s,r}};
+  let R=sec('R',B),X=sec('X',B),cogs=B['5100']?nat('5100',B['5100']):0,net=R.s-X.s,R0=sec('R',B0),X0=sec('X',B0),pr=R0.s-X0.s,As=sec('A',B0),Li=sec('L',B0),Eq=sec('E',B0);
+  let f=DK(RP.from),o=0,op=0,iv=0,fn=0;
+  allE().forEach(e=>{let k=DK(e.date),n=e.lines.filter(l=>l.acc==='1100'||l.acc==='1110').reduce((s,l)=>s+l.dr-l.cr,0),ac=e.lines.map(l=>l.acc);if(!n)return;if(k<f)o+=n;else if(k<=T){if(ac.includes('1600'))iv+=n;else if(ac.includes('3100'))fn+=n;else op+=n}});
+  return filt()
+    +`<h3 class="section-title">تراز آزمایشی تا ${RP.to} <span class="tag ${Math.round(D)===Math.round(C)?'':'bad'}">${Math.round(D)===Math.round(C)?'متوازن':'نامتوازن'}</span></h3>`
+    +tbl(['کد','حساب','مانده بدهکار','مانده بستانکار'],r1+tr('','<b>جمع</b>','<b>'+m0(D)+'</b>','<b>'+m0(C)+'</b>'))
+    +`<h3 class="section-title" style="margin-top:20px">سود و زیان (${RP.from} تا ${RP.to})</h3>`
+    +tbl(['شرح','مبلغ'],tr('<b>درآمدها</b>','')+R.r+tr('<b>جمع درآمد (خالص)</b>','<b>'+m0(R.s)+'</b>')+tr('سود ناخالص (پس از بهای تمام‌شده)',m0(R.s-cogs))+tr('<b>هزینه‌ها</b>','')+X.r+tr('<b>جمع هزینه</b>','<b>'+m0(X.s)+'</b>')+tr('<b>سود (زیان) خالص</b>',`<b class="${net<0?'red':'green'}">${m0(net)}</b>`))
+    +`<h3 class="section-title" style="margin-top:20px">ترازنامه تا ${RP.to}</h3>`
+    +tbl(['شرح','مبلغ'],tr('<b>دارایی‌ها</b>','')+As.r+tr('<b>جمع دارایی</b>','<b>'+m0(As.s)+'</b>')+tr('<b>بدهی‌ها</b>','')+Li.r+tr('<b>سرمایه</b>','')+Eq.r+tr('سود (زیان) انباشته تا این تاریخ',m0(pr))+tr('<b>جمع بدهی و سرمایه</b>','<b>'+m0(Li.s+Eq.s+pr)+'</b>'))
+    +`<h3 class="section-title" style="margin-top:20px">صورت جریان وجوه نقد (${RP.from} تا ${RP.to})</h3>`
+    +tbl(['شرح','مبلغ'],tr('موجودی نقد ابتدای دوره',m0(o))+tr('جریان نقد عملیاتی',m0(op))+tr('جریان نقد سرمایه‌گذاری',m0(iv))+tr('جریان نقد تأمین مالی',m0(fn))+tr('<b>موجودی نقد پایان دوره</b>','<b>'+m0(o+op+iv+fn)+'</b>'));
+},
+cheques(){
+  let T=DN(today()),rows=A().chq.slice().reverse().map(c=>{
+    let od=c.status==='pending'&&DN(c.due)&&DN(c.due)<T;
+    return tr(c.kind==='recv'?'دریافتی':'پرداختی',esc(c.no),esc(c.bank||'—'),esc(c.party),c.due+(od?' <span class="tag bad">سررسید گذشته</span>':''),m0(c.amt),`<span class="tag ${c.status==='returned'?'bad':c.status==='pending'?'warn':''}">${{pending:'در جریان',collected:'وصول/پرداخت شد',returned:'برگشتی'}[c.status]}</span>`,c.status==='pending'?`<button class="btn small secondary" onclick="chqDo('${c.id}','ok')">${c.kind==='recv'?'وصول':'پاس شد'}</button> <button class="btn small danger" onclick="chqDo('${c.id}','ret')">برگشت</button>`:c.sdate||'');
+  }).join('');
+  return `<div class="toolbar no-print"><button class="btn" onclick="chqForm()">＋ ثبت چک (بدون فاکتور)</button></div>`+tbl(['نوع','شماره','بانک','طرف‌حساب','سررسید','مبلغ','وضعیت','عملیات'],rows);
+},
+stock(){
+  let S=stock(),a=A(),rows=a.items.map(i=>{let q=S[i.id].q,low=i.min>0&&q<=i.min;return tr(esc(i.code||'—'),esc(i.name)+(low?' <span class="tag bad">کمبود موجودی</span>':''),fa(q)+' '+esc(i.unit||''),a.wh.map(w=>esc(w.name)+': '+fa(whq(i.id,w.id))).join('<br>'),m0(S[i.id].v),m0(q?S[i.id].v/q:0),`<button class="btn small outline" onclick="stkSel='${i.id}';advRender()">کاردکس</button>`)}).join('');
+  return `<div class="toolbar no-print"><button class="btn secondary" onclick="itemForm()">＋ کالا</button><button class="btn secondary" onclick="whAdd()">＋ انبار</button><button class="btn" onclick="sForm('in')">ورود</button><button class="btn outline" onclick="sForm('out')">خروج</button><button class="btn outline" onclick="sForm('xfer')">انتقال بین انبارها</button><button class="btn outline" onclick="sForm('cnt')">انبارگردانی</button></div>`+tbl(['کد','کالا','موجودی کل','موجودی هر انبار','ارزش','میانگین بها','عملیات'],rows);
+},
+assets(){
+  let rows=A().assets.map(s=>{let d=depr(s);return tr(esc(s.name),s.date,m0(s.cost),m0(s.salv),fa(s.life)+' سال',s.method==='db'?'نزولی':'خط مستقیم',m0(d),m0(s.cost-d),m0(d-s.posted))}).join('');
+  return `<div class="toolbar no-print"><button class="btn" onclick="assetForm()">＋ ثبت دارایی</button><button class="btn secondary" onclick="postDepr()">ثبت سند استهلاک تا امروز</button></div>`+tbl(['دارایی','تاریخ خرید','بها','ارزش اسقاط','عمر مفید','روش','استهلاک انباشته','ارزش دفتری','ثبت‌نشده'],rows);
+},
+analysis(){
+  let p=normalizeJalaliDate(today()),B=bal(DK(p[0]+'/'+p[1]+'/1'),DK(p.join('/'))),bud=A().bud;
+  let rows=A().coa.filter(c=>c[2]==='X'&&c[0]!=='5100').map(c=>{
+    let ac=B[c[0]]?nat(c[0],B[c[0]]):0,b=+bud[c[0]]||0,d=ac-b;
+    return tr(an(c[0]),`<div class="unit-row"><input class="field" type="number" step="any" min="0" style="max-width:130px" value="${b?toDisplayVal(b):''}" onchange="A().bud['${c[0]}']=parseEnteredAmountToToman(this.value,getDisplayUnit())||0;save()"><span class="hint">${unitSuffix()}</span></div>`,m0(ac),b?`<span class="${d>0?'red':'green'}">${d>0?'+':''}${m0(d)}</span>`:'—');
+  }).join('');
+  return `<h3 class="section-title">بودجه ماهانه هزینه‌ها در برابر عملکرد این ماه</h3>`+tbl(['حساب هزینه','بودجه ماه','عملکرد','انحراف'],rows);
+},
+settings(){
+  let a=A();
+  return `<div class="card"><div class="formgrid"><div class="formgroup"><label>قفل دوره مالی</label><input class="field" value="${esc(a.set.lock)}" placeholder="مثلاً ۱۴۰۴/۱۲/۲۹" onchange="A().set.lock=this.value.trim();log('تغییر قفل دوره به '+this.value);save()"></div><div class="formgroup"><label>روش ارزش‌گذاری موجودی</label><select class="field" onchange="A().set.cost=this.value;log('تغییر روش ارزش‌گذاری به '+this.value);save()">${[['avg','میانگین موزون'],['fifo','FIFO'],['lifo','LIFO']].map(x=>`<option value="${x[0]}" ${a.set.cost===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div></div></div><div class="toolbar" style="margin-top:14px"><button class="btn" onclick="coaForm()">＋ حساب جدید در درخت حساب‌ها</button></div>`+tbl(['کد','نام حساب','نوع'],a.coa.map(c=>tr(c[0],esc(c[1]),TYPEN[c[2]])).join(''));
+},
+payroll(){
+  let a=A(),p=a.set.pr,F=(k,l)=>`<div class="formgroup"><label>${l}</label><input class="field" type="number" min="0" step="any" value="${p[k]}" onchange="A().set.pr.${k}=+this.value;save()"></div>`;
+  let er=a.emp.map(e=>{let c=payCalc(e);return tr(esc(e.name),m0(c.g),m0(c.ie),m0(c.tx),m0(c.g-c.ie-c.tx),e.ins?'بله':'خیر',`<button class="btn small danger" onclick="empDel('${e.id}')">حذف</button>`)}).join('');
+  let pr=a.pay.slice().reverse().map(r=>tr(esc(r.month),r.date,m0(r.gross),m0(r.net),r.paid?'<span class="tag">پرداخت شد</span>':`<button class="btn small secondary" onclick="payPay('${r.id}')">پرداخت حقوق</button>`)).join('');
+  return `<div class="card"><b>پارامترها</b><div class="formgrid" style="margin-top:10px">${F('ie','بیمه سهم کارمند ٪')}${F('ir','بیمه سهم کارفرما ٪')}</div></div><div class="toolbar no-print" style="margin-top:14px"><button class="btn secondary" onclick="empForm()">＋ پرسنل</button><input class="field" id="pm" style="max-width:160px" placeholder="ماه مثلاً آذر ۱۴۰۵"><button class="btn" onclick="runPay()">محاسبه و ثبت سند حقوق ماه</button></div>`+tbl(['نام','ناخالص','بیمه کارمند','مالیات','خالص پرداختنی','بیمه‌شده','عملیات'],er)+`<h3 class="section-title" style="margin-top:18px">حقوق‌های ثبت‌شده</h3>`+tbl(['ماه','تاریخ','ناخالص','خالص','وضعیت'],pr);
+},
+fx(){
+  let a=A(),R=a.set.rates;
+  let rows=a.fx.slice().reverse().map(f=>tr(f.kind==='recv'?'طلب ارزی':'بدهی ارزی',esc(f.party||'—'),f.date,fa(f.amt)+' '+f.ccy,m0(f.r0),m0(f.amt*f.r0),f.st==='open'?`<button class="btn small secondary" onclick="fxSettle('${f.id}')">تسویه</button>`:'<span class="tag">تسویه شد</span>')).join('');
+  return `<div class="formgrid"><div class="formgroup"><label>نرخ امروز USD</label>${amountInputHTML('usd_r',R.USD||0,false)}</div><div class="formgroup"><label>نرخ امروز EUR</label>${amountInputHTML('eur_r',R.EUR||0,false)}</div></div><div class="toolbar no-print"><button class="btn" onclick="fxForm()">＋ تراکنش ارزی</button></div>`+tbl(['نوع','طرف‌حساب','تاریخ','مبلغ ارزی','نرخ ثبت','معادل','عملیات'],rows);
+}
+};
+
+function jRow(l={}){return `<div class="fieldrow jl" style="grid-template-columns:2fr 1fr 1fr;margin-bottom:6px"><select class="field" name="acc">${A().coa.map(c=>`<option value="${c[0]}" ${c[0]===l.acc?'selected':''}>${c[0]} - ${esc(c[1])}</option>`).join('')}</select><input class="field" name="dr" type="number" step="any" min="0" placeholder="بدهکار (${unitSuffix()})" value="${l.dr?toDisplayVal(l.dr):''}" oninput="jSum()"><input class="field" name="cr" type="number" step="any" min="0" placeholder="بستانکار (${unitSuffix()})" value="${l.cr?toDisplayVal(l.cr):''}" oninput="jSum()"></div>`}
+function jForm(p={}){openModal(p.desc?'سند اصلاحی':'سند حسابداری دستی',`<form onsubmit="jSave(event)"><div class="formgrid"><div class="formgroup"><label>تاریخ</label><input class="field" name="date" value="${today()}" required></div><div class="formgroup"><label>شرح سند</label><input class="field" name="desc" value="${esc(p.desc||'')}" required></div></div><div id="jRows">${(p.lines||[{},{}]).map(l=>jRow(l)).join('')}</div><button type="button" class="btn outline small" onclick="$('jRows').insertAdjacentHTML('beforeend',jRow())">＋ سطر</button><div class="balancebox" id="jSumBox"></div><div class="actions"><button class="btn">ثبت سند</button></div></form>`);jSum()}
+function jLines(){const u=getDisplayUnit();return[...document.querySelectorAll('#jRows .jl')].map(r=>({acc:r.querySelector('[name=acc]').value,dr:parseEnteredAmountToToman(r.querySelector('[name=dr]').value,u)||0,cr:parseEnteredAmountToToman(r.querySelector('[name=cr]').value,u)||0})).filter(l=>l.dr||l.cr)}
+function jSum(){let L=jLines(),d=L.reduce((s,l)=>s+l.dr,0),c=L.reduce((s,l)=>s+l.cr,0);$('jSumBox').innerHTML=`بدهکار: <b>${m0(d)}</b> · بستانکار: <b>${m0(c)}</b> · <span class="${d===c&&d?'green':'red'}">${d===c&&d?'متوازن ✓':'اختلاف '+m0(Math.abs(d-c))}</span>`}
+function jSave(e){e.preventDefault();let f=FD(e),L=jLines(),d=L.reduce((s,l)=>s+l.dr,0),c=L.reduce((s,l)=>s+l.cr,0),dt=String(f.get('date')).trim();if(!DK(dt)){alert('تاریخ معتبر نیست.');return}if(locked(dt)){alert('این تاریخ در دوره مالی قفل‌شده است.');return}if(L.length<2||L.some(l=>l.dr&&l.cr)||d!==c||!d){alert('سند باید حداقل دو سطر، هر سطر فقط یک‌طرفه و مجموع بدهکار و بستانکار برابر باشد.');return}let a=A(),j={id:uid(),no:'M-'+a.seq++,date:dt,desc:String(f.get('desc')).trim(),lines:L};a.j.push(j);log('ثبت سند '+j.no+' به مبلغ '+money(d));closeModal();save()}
+function jVoid(id,fix){let a=A(),e=a.j.find(x=>x.id===id);if(!e||e.voided||!confirm('سند '+e.no+' با یک سند معکوس باطل شود؟'))return;a.j.push({id:uid(),no:'M-'+a.seq++,date:today(),desc:'ابطال سند '+e.no,lines:e.lines.map(l=>({acc:l.acc,dr:l.cr,cr:l.dr})),rev:e.id});e.voided=true;log('ابطال سند '+e.no);save();if(fix)jForm({desc:e.desc,lines:e.lines})}
+function chqDo(id,act){let c=A().chq.find(x=>x.id===id);if(!c||c.status!=='pending')return;let p=db.parties.find(x=>x.id===c.pid),rc=c.kind==='recv';if(act==='ok'){if(!rc&&db.cash.bank<c.amt){alert('موجودی بانک برای پاس‌شدن چک کافی نیست.');return}const code=nextActCode();db.cash.bank+=rc?c.amt:-c.amt;if(p)p.paid=(+p.paid||0)+c.amt;db.movements.push({id:uid(),actCode:code,date:today(),note:(rc?'وصول چک ':'پرداخت چک ')+c.no,account:'bank',amount:c.amt,kind:rc?'ورود':'خروج',cp:rc?'1200':'2200'});c.status='collected'}else c.status='returned';c.sdate=today();log((act==='ok'?'وصول/پاس چک ':'برگشت چک ')+c.no);save()}
+function itemForm(){openModal('کالای جدید',`<form onsubmit="itemSave(event)"><div class="formgrid"><div class="formgroup full"><label>نام کالا</label><input class="field" name="name" required></div><div class="formgroup"><label>کد کالا</label><input class="field" name="code"></div><div class="formgroup"><label>واحد</label><input class="field" name="unit"></div><div class="formgroup"><label>حداقل موجودی</label><input class="field" name="min" type="number" min="0" value="0"></div></div><div class="actions"><button class="btn">ذخیره</button></div></form>`)}
+function itemSave(e){e.preventDefault();let f=FD(e),g=k=>String(f.get(k)).trim();A().items.push({id:uid(),name:g('name'),code:g('code'),unit:g('unit'),min:+f.get('min')||0});log('کالای جدید '+g('name'));closeModal();save()}
+function whAdd(){let n=prompt('نام انبار جدید:');if(n&&n.trim()){A().wh.push({id:uid(),name:n.trim()});log('انبار جدید '+n);save()}}
+function sForm(k){let a=A();if(!a.items.length){alert('ابتدا یک کالا تعریف کنید.');return}let W=n=>`<select class="field" name="${n}">${a.wh.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select>`;openModal({in:'ورود کالا',out:'خروج / فروش کالا',xfer:'انتقال بین انبارها',cnt:'انبارگردانی'}[k],`<form onsubmit="sSave(event,'${k}')"><div class="formgroup"><label>کالا</label><select class="field" name="item">${a.items.map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join('')}</select></div><div class="formgrid"><div class="formgroup"><label>${k==='xfer'?'از انبار':'انبار'}</label>${W('w')}</div>${k==='xfer'?`<div class="formgroup"><label>به انبار</label>${W('w2')}</div>`:''}<div class="formgroup"><label>تعداد</label><input class="field" name="q" type="number" min="0" step="any" required></div>${k==='in'?`<div class="formgroup"><label>بهای هر واحد</label>${amountInputHTML('c',0,true)}</div>`:''}<div class="formgroup"><label>تاریخ</label><input class="field" name="date" value="${today()}"></div></div><div class="actions"><button class="btn">ثبت</button></div></form>`)}
+function sSave(e,k){e.preventDefault();let f=FD(e),a=A(),it=f.get('item'),w=f.get('w'),q=+f.get('q'),d=String(f.get('date')).trim(),S=stock(),have=whq(it,w);if(!DK(d)){alert('تاریخ معتبر نیست.');return}const cToman=k==='in'?(parseEnteredAmountToToman(f.get('c'),f.get('c_unit'))||0):0;
+if(k==='in')a.sm.push({id:uid(),item:it,t:'in',q,c:cToman,date:d,w});
+else if(k==='out'){if(q>have){alert('موجودی این انبار کافی نیست ('+fa(have)+').');return}a.sm.push({id:uid(),item:it,t:'out',q,c:0,date:d,w})}
+else if(k==='xfer'){let w2=f.get('w2');if(w2===w||q>have){alert(w2===w?'انبار مبدأ و مقصد یکی است.':'موجودی انبار مبدأ کافی نیست.');return}a.sm.push({id:uid(),item:it,t:'xout',q,date:d,w},{id:uid(),item:it,t:'xin',q,date:d,w:w2})}
+else{let df=q-have;if(df>0)a.sm.push({id:uid(),item:it,t:'in',q:df,c:S[it].q?S[it].v/S[it].q:0,date:d,w});else if(df<0)a.sm.push({id:uid(),item:it,t:'out',q:-df,c:0,date:d,w});else{alert('مغایرتی وجود ندارد.');return}}
+log('عملیات انبار: '+k);closeModal();stkSel=it;save()}
+function depr(s){let p=normalizeJalaliDate(s.date),n=normalizeJalaliDate(today());if(!p||!n)return 0;let mo=Math.max(0,Math.min((n[0]-p[0])*12+n[1]-p[1],s.life*12)),dep=0,bv=s.cost;for(let i=0;i<mo;i++){let d=s.method==='db'?bv*2/s.life/12:(s.cost-s.salv)/(s.life*12);d=Math.min(d,Math.max(0,bv-s.salv));dep+=d;bv-=d}return Math.round(dep)}
+function assetForm(){openModal('ثبت دارایی ثابت',`<form onsubmit="assetSave(event)"><div class="formgrid"><div class="formgroup full"><label>نام دارایی</label><input class="field" name="name" required></div><div class="formgroup"><label>بهای تمام‌شده</label>${amountInputHTML('cost',0,true)}</div><div class="formgroup"><label>ارزش اسقاط</label>${amountInputHTML('salv',0,false)}</div><div class="formgroup"><label>عمر مفید (سال)</label><input class="field" name="life" type="number" min="1" required></div><div class="formgroup"><label>روش استهلاک</label><select class="field" name="method"><option value="sl">خط مستقیم</option><option value="db">نزولی (مضاعف)</option></select></div><div class="formgroup"><label>تاریخ خرید</label><input class="field" name="date" value="${today()}"></div><div class="formgroup"><label>پرداخت از</label><select class="field" name="acct"><option value="drawer">صندوق</option><option value="bank">بانک</option><option value="2100">نسیه (بدهی)</option></select></div></div><div class="actions"><button class="btn">ثبت</button></div></form>`)}
+function assetSave(e){e.preventDefault();let f=FD(e);const cost=parseEnteredAmountToToman(f.get('cost'),f.get('cost_unit'));const salv=parseEnteredAmountToToman(f.get('salv'),f.get('salv_unit'))||0;if(Number.isNaN(cost)||cost<=0){alert('بهای تمام‌شده معتبر نیست.');return}let s={id:uid(),name:String(f.get('name')).trim(),cost,salv,life:+f.get('life'),method:f.get('method'),date:String(f.get('date')).trim(),posted:0},ac=f.get('acct'),a=A();if(!DK(s.date)||s.salv>=s.cost){alert('تاریخ یا ارزش اسقاط معتبر نیست.');return}if(ac==='2100')a.j.push({id:uid(),no:'M-'+a.seq++,date:s.date,desc:'خرید نسیه دارایی '+s.name,lines:[{acc:'1600',dr:s.cost,cr:0},{acc:'2100',dr:0,cr:s.cost}]});else{if(db.cash[ac]<s.cost){alert('موجودی کافی نیست.');return}const code=nextActCode();db.cash[ac]-=s.cost;db.movements.push({id:uid(),actCode:code,date:s.date,note:'خرید دارایی '+s.name,account:ac,amount:s.cost,kind:'خروج',cp:'1600'})}a.assets.push(s);log('ثبت دارایی '+s.name);closeModal();save()}
+function postDepr(){let a=A(),t=0;a.assets.forEach(s=>{let d=depr(s)-s.posted;if(d>0){t+=d;s._n=d}});if(!t){alert('استهلاک ثبت‌نشده‌ای وجود ندارد.');return}a.j.push({id:uid(),no:'M-'+a.seq++,date:today(),desc:'سند استهلاک دوره',lines:[{acc:'6600',dr:t,cr:0},{acc:'1690',dr:0,cr:t}]});a.assets.forEach(s=>{if(s._n){s.posted+=s._n;delete s._n}});log('ثبت سند استهلاک '+money(t));save()}
+function coaForm(){openModal('حساب جدید',`<form onsubmit="coaSave(event)"><div class="formgroup"><label>کد (عدد)</label><input class="field" name="code" pattern="[0-9]{3,6}" required></div><div class="formgroup"><label>نام حساب</label><input class="field" name="name" required></div><div class="formgroup"><label>نوع</label><select class="field" name="type">${Object.keys(TYPEN).map(k=>`<option value="${k}">${TYPEN[k]}</option>`).join('')}</select></div><div class="actions"><button class="btn">افزودن</button></div></form>`)}
+function coaSave(e){e.preventDefault();let f=FD(e),c=String(f.get('code')),a=A();if(a.coa.some(x=>x[0]===c)){alert('این کد قبلاً وجود دارد.');return}a.coa.push([c,String(f.get('name')).trim(),f.get('type')]);a.coa.sort((x,y)=>x[0].localeCompare(y[0]));log('حساب جدید '+c);closeModal();save()}
+function advCSV(){let ts=[...$('advBody').querySelectorAll('table')];if(!ts.length){alert('جدولی برای خروجی وجود ندارد.');return}let s=ts.map(t=>[...t.rows].map(r=>[...r.cells].map(c=>'"'+c.innerText.replace(/\n/g,' ').replace(/"/g,'""')+'"').join(',')).join('\n')).join('\n\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+s],{type:'text/csv'}));a.download='hesabyar-'+advTab+'.csv';a.click()}
+function advPrint(){$('printContent').innerHTML='<div dir="rtl" style="font-family:Vazirmatn,Tahoma;padding:24px"><h2>'+TABS[advTab]+'</h2>'+$('advBody').innerHTML+'</div>';document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('invoicePrint').classList.add('active');window.addEventListener('afterprint',()=>showPage('advanced'),{once:true});setTimeout(()=>window.print(),120)}
+function xferForm(){openModal('انتقال وجه',`<form onsubmit="xferSave(event)"><div class="formgroup"><label>جهت</label><select class="field" name="d"><option value="db">از صندوق به بانک</option><option value="bd">از بانک به صندوق</option></select></div><div class="formgroup"><label>مبلغ</label>${amountInputHTML('a',0,true)}</div><div class="actions"><button class="btn">ثبت</button></div></form>`)}
+function xferSave(e){e.preventDefault();let f=FD(e),a=parseEnteredAmountToToman(f.get('a'),f.get('a_unit')),d=f.get('d')==='db',fr=d?'drawer':'bank',to=d?'bank':'drawer';if(Number.isNaN(a)||a<=0){alert('مبلغ معتبر وارد کنید.');return}if(db.cash[fr]<a){alert('موجودی مبدأ کافی نیست.');return}const code=nextActCode();db.cash[fr]-=a;db.cash[to]+=a;db.movements.push({id:uid(),actCode:code,date:today(),note:'انتقال به '+(d?'بانک':'صندوق'),account:fr,amount:a,kind:'خروج',cp:d?'1110':'1100'},{id:uid(),actCode:code,date:today(),note:'انتقال از '+(d?'صندوق':'بانک'),account:to,amount:a,kind:'ورود',skip:1});log('انتقال وجه '+money(a));closeModal();save()}
+function chqForm(){if(!db.parties.length){alert('ابتدا طرف‌حساب تعریف کنید.');return}openModal('ثبت چک',`<form onsubmit="chqSave(event)"><div class="formgrid"><div class="formgroup"><label>نوع</label><select class="field" name="kind"><option value="recv">دریافتی از مشتری</option><option value="pay">پرداختی به تأمین‌کننده</option></select></div><div class="formgroup"><label>طرف‌حساب</label><select class="field" name="pid">${db.parties.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div><div class="formgroup"><label>شماره چک</label><input class="field" name="no" required></div><div class="formgroup"><label>بانک</label><input class="field" name="bank"></div><div class="formgroup"><label>مبلغ</label>${amountInputHTML('amt',0,true)}</div><div class="formgroup"><label>سررسید</label><input class="field" name="due" value="${today()}"></div></div><div class="actions"><button class="btn">ثبت</button></div></form>`)}
+function chqSave(e){e.preventDefault();let f=FD(e),p=db.parties.find(x=>x.id===f.get('pid')),k=f.get('kind'),m=parseEnteredAmountToToman(f.get('amt'),f.get('amt_unit')),n=String(f.get('no')).trim();if(Number.isNaN(m)||m<=0){alert('مبلغ معتبر وارد کنید.');return}if(locked(today())){alert('دوره قفل است.');return}A().chq.push({id:uid(),inv:null,kind:k,no:n,bank:String(f.get('bank')).trim(),due:String(f.get('due')).trim(),amt:m,pid:p.id,party:p.name,status:'pending'});jPush(today(),'ثبت چک '+n+' - '+p.name,k==='recv'?[['1200',m],['1300',0,m]]:[['2100',m],['2200',0,m]]);log('ثبت چک '+n);closeModal();save()}
+function cashCount(c0){
+  if(c0!==undefined){
+    let c=+c0,d=c-db.cash.drawer;if(!Number.isFinite(c)||c<0||!d)return;
+    let a=A();if(d>0&&!a.coa.some(x=>x[0]==='4400'))a.coa.push(['4400','اضافی صندوق','R']);
+    const code=nextActCode();db.cash.drawer=c;db.movements.push({id:uid(),actCode:code,date:today(),note:d<0?'کسری صندوق':'اضافی صندوق',account:'drawer',amount:Math.abs(d),kind:d<0?'خروج':'ورود',cp:d<0?'6500':'4400'});
+    log('شمارش صندوق، مغایرت '+money(d));save();return;
+  }
+  openModal('شمارش روزانه صندوق',`<form onsubmit="submitCashCount(event)">
+    <p class="hint">موجودی فعلی دفتر: <b>${money(db.cash.drawer)}</b></p>
+    <div class="formgroup"><label>موجودی شمارش‌شده</label>${amountInputHTML('counted',db.cash.drawer||0,true)}</div>
+    <div class="actions"><button class="btn">ثبت شمارش</button></div>
+  </form>`);
+}
+function submitCashCount(e){
+  e.preventDefault();let f=FD(e);const c=parseEnteredAmountToToman(f.get('counted'),f.get('counted_unit'));
+  if(Number.isNaN(c)||c<0){alert('عدد معتبر وارد کنید.');return}
+  const d=c-db.cash.drawer;closeModal();
+  if(!d){alert('صندوق مطابق دفتر است ✓');return}
+  cashCount(c);alert('مغایرت صندوق ثبت شد.');
+}
+const BR0=[[40e6,0],[80e6,10],[100e6,15],[120e6,20],[140e6,25],[1e15,30]];
+const brs=()=>{let s=A().set;return s.br||(s.br=BR0.map(x=>x.slice()))};
+const payCalc=e=>{let p=A().set.pr,g=(+e.base||0)+(+e.ben||0),ie=e.ins?g*p.ie/100:0,ir=e.ins?g*p.ir/100:0,t=g-ie,tx=0,lo=0;brs().forEach(b=>{if(t>lo)tx+=(Math.min(t,b[0])-lo)*b[1]/100;lo=b[0]});return{g:Math.round(g),ie:Math.round(ie),ir:Math.round(ir),tx:Math.round(tx)}};
+function empForm(){openModal('پرسنل جدید',`<form onsubmit="empSave(event)"><div class="formgroup"><label>نام</label><input class="field" name="name" required></div><div class="formgrid"><div class="formgroup"><label>حقوق پایه ماهانه</label>${amountInputHTML('base',0,true)}</div><div class="formgroup"><label>مزایا</label>${amountInputHTML('ben',0,false)}</div></div><div class="formgroup"><label><input type="checkbox" name="ins" checked> مشمول بیمه</label></div><div class="actions"><button class="btn">ذخیره</button></div></form>`)}
+function empSave(e){e.preventDefault();let f=FD(e);const base=parseEnteredAmountToToman(f.get('base'),f.get('base_unit'))||0;const ben=parseEnteredAmountToToman(f.get('ben'),f.get('ben_unit'))||0;A().emp.push({id:uid(),name:String(f.get('name')).trim(),base,ben,ins:!!f.get('ins')});log('پرسنل جدید '+f.get('name'));closeModal();save()}
+function empDel(id){if(confirm('حذف پرسنل؟')){let a=A();a.emp=a.emp.filter(x=>x.id!==id);log('حذف پرسنل');save()}}
+function runPay(mo){let a=A();mo=(mo||($('pm')?$('pm').value:'')||'').trim();if(!mo||!a.emp.length){alert('نام ماه را بنویسید و حداقل یک پرسنل تعریف کنید.');return}if(a.pay.some(r=>r.month===mo)){alert('حقوق این ماه قبلاً ثبت شده است.');return}if(locked(today())){alert('دوره قفل است.');return}let G=0,IE=0,IR=0,TX=0;a.emp.forEach(e=>{let c=payCalc(e);G+=c.g;IE+=c.ie;IR+=c.ir;TX+=c.tx});let N=G-IE-TX,j=jPush(today(),'حقوق و دستمزد '+mo,[['6200',G],['6210',IR],['2400',0,N],['2410',0,IE+IR],['2420',0,TX]]);a.pay.push({id:uid(),month:mo,date:today(),gross:G,net:N,j:j.id,paid:false});log('ثبت حقوق '+mo);save()}
+function payPay(id){let a=A(),r=a.pay.find(x=>x.id===id),ac=confirm('از بانک پرداخت شود؟ (انصراف = از صندوق)')?'bank':'drawer';if(!r||r.paid)return;if(db.cash[ac]<r.net){alert('موجودی کافی نیست.');return}const code=nextActCode();db.cash[ac]-=r.net;db.movements.push({id:uid(),actCode:code,date:today(),note:'پرداخت حقوق '+r.month,account:ac,amount:r.net,kind:'خروج',cp:'2400'});r.paid=true;log('پرداخت حقوق '+r.month);save()}
+function fxForm(){openModal('تراکنش ارزی',`<form onsubmit="fxSave(event)"><div class="formgrid"><div class="formgroup"><label>نوع</label><select class="field" name="kind"><option value="recv">فروش ارزی (طلب)</option><option value="pay">خرید/هزینه ارزی (بدهی)</option></select></div><div class="formgroup"><label>ارز</label><select class="field" name="ccy"><option>USD</option><option>EUR</option></select></div><div class="formgroup"><label>مبلغ ارزی</label><input class="field" name="amt" type="number" min="0.01" step="any" required></div><div class="formgroup"><label>نرخ هر واحد</label>${amountInputHTML('r',0,true)}</div><div class="formgroup"><label>طرف‌حساب</label><input class="field" name="party"></div><div class="formgroup"><label>تاریخ</label><input class="field" name="date" value="${today()}"></div></div><div class="actions"><button class="btn">ثبت</button></div></form>`)}
+function fxSave(e){e.preventDefault();let f=FD(e),a=A();const rate=parseEnteredAmountToToman(f.get('r'),f.get('r_unit'));if(Number.isNaN(rate)||rate<=0){alert('نرخ معتبر وارد کنید.');return}let x={id:uid(),kind:f.get('kind'),ccy:f.get('ccy'),amt:+f.get('amt'),r0:rate,party:String(f.get('party')).trim(),date:String(f.get('date')).trim(),st:'open'},v=x.amt*x.r0;if(!DK(x.date)||locked(x.date)){alert('تاریخ معتبر نیست یا دوره قفل است.');return}jPush(x.date,(x.kind==='recv'?'فروش ارزی ':'خرید ارزی ')+fa(x.amt)+' '+x.ccy+' '+x.party,x.kind==='recv'?[['1310',v],['4100',0,v]]:[['6400',v],['2110',0,v]]);a.fx.push(x);log('تراکنش ارزی');closeModal();save()}
+function fxSettle(id){let a=A(),f=a.fx.find(x=>x.id===id),r1=+a.set.rates[f.ccy],rc=f.kind==='recv';if(!f||!r1){alert('ابتدا نرخ امروز را وارد کنید.');return}if(!rc&&db.cash.bank<f.amt*r1){alert('موجودی بانک کافی نیست.');return}const code=nextActCode();let d=Math.round((r1-f.r0)*f.amt);db.cash.bank+=rc?f.amt*r1:-f.amt*r1;db.movements.push({id:uid(),actCode:code,date:today(),note:'تسویه ارزی '+f.party,account:'bank',amount:Math.round(f.amt*r1),kind:rc?'ورود':'خروج',cp:rc?'1310':'2110'});if(d)jPush(today(),'سود/زیان نرخ ارز '+f.party,rc?(d>0?[['1310',d],['4300',0,d]]:[['6700',-d],['1310',0,-d]]):(d>0?[['6700',d],['2110',0,d]]:[['2110',-d],['4300',0,-d]]));f.st='done';log('تسویه ارزی');save()}
+
+/* ===== مالی شخصی: ویرایش حساب، موجودی، قسط، تراکنش، بودجه + نمودار فعالیت‌های روزمره ===== */
+const P=()=>{
+  if(!db.pf)db.pf={ac:[{id:'c',name:'پول نقد',b:0},{id:'k',name:'کارت بانکی',b:0}],tx:[],bud:{},ins:[]};
+  db.pf.ac=Array.isArray(db.pf.ac)?db.pf.ac:[];
+  db.pf.tx=Array.isArray(db.pf.tx)?db.pf.tx:[];
+  db.pf.bud=db.pf.bud&&typeof db.pf.bud==='object'?db.pf.bud:{};
+  db.pf.ins=Array.isArray(db.pf.ins)?db.pf.ins:[];
+  return db.pf;
+};
+const ECAT=['خوراک','پوشاک','حمل‌ونقل','مسکن','تفریح','سلامت','اقساط','سایر'],ICAT=['حقوق','درآمد متفرقه'];
+const pbal=id=>{let p=P();return(+(p.ac.find(a=>a.id===id)||{b:0}).b||0)+p.tx.reduce((s,t)=>s+(t.acc===id?(t.type==='inc'?+t.amt||0:-+t.amt||0):0)+(t.type==='xfer'&&t.to===id?+t.amt||0:0),0)};
+const pan=id=>(P().ac.find(a=>a.id===id)||{}).name||'—';
+const ym=s=>{let a=normalizeJalaliDate(s);return a?a[0]*100+a[1]:0};
+
+function pfRender(){
+  if(!$('pfBody'))return;
+  let p=P(),cur=ym(today()),T=DN(today()),mt=p.tx.filter(t=>ym(t.date)===cur);
+  let inc=mt.filter(t=>t.type==='inc').reduce((s,t)=>s+(+t.amt||0),0);
+  let exp=mt.filter(t=>t.type==='exp').reduce((s,t)=>s+(+t.amt||0),0);
+  let ex={},di=Array(32).fill(0),de=Array(32).fill(0);
+  mt.forEach(t=>{
+    let a=normalizeJalaliDate(t.date);
+    let d=a?a[2]:1;
+    if(t.type==='exp'){ex[t.cat]=(ex[t.cat]||0)+(+t.amt||0);de[d]=(de[d]||0)+(+t.amt||0)}
+    else if(t.type==='inc')di[d]=(di[d]||0)+(+t.amt||0);
+  });
+
+  // نمودار فعالیت‌های روزمره ماه (ستونی روزانه درآمد و هزینه)
+  const days=[];
+  for(let day=1;day<=31;day++){if(di[day]>0||de[day]>0||day<=15)days.push(day)}
+  const maxDayVal=Math.max(1,...days.map(d=>Math.max(di[d]||0,de[d]||0)));
+  const chartBarsHTML=`<div style="display:flex;align-items:flex-end;gap:6px;height:150px;padding:12px 6px 6px;border-bottom:1px solid var(--line);overflow-x:auto">
+    ${days.map(d=>{
+      const ih=Math.round(((di[d]||0)/maxDayVal)*110);
+      const eh=Math.round(((de[d]||0)/maxDayVal)*110);
+      return `<div style="display:flex;flex-direction:column;align-items:center;min-width:26px;gap:3px" title="روز ${fa(d)}: درآمد ${money(di[d]||0)} | هزینه ${money(de[d]||0)}">
+        <div style="display:flex;align-items:flex-end;gap:2px;height:112px">
+          <div style="width:8px;height:${Math.max(2,ih)}px;background:#167a58;border-radius:3px 3px 0 0"></div>
+          <div style="width:8px;height:${Math.max(2,eh)}px;background:#c94c4c;border-radius:3px 3px 0 0"></div>
+        </div>
+        <span style="font-size:10px;color:var(--muted)">${fa(d)}</span>
+      </div>`;
+    }).join('')}
+  </div><div class="hint" style="margin-top:6px"><span class="green">■ درآمد روزانه</span> &nbsp; <span class="red">■ هزینه روزانه</span> (برای دیدن جزئیات هر روز، ماوس را روی ستون ببرید)</div>`;
+
+  let rem=p.ins.filter(i=>DN(i.due)-T<=3).map(i=>`<div class="balancebox" style="background:#fff5df">⏰ قسط «${esc(i.name)}» ${money(i.amt)} ${DN(i.due)<T?'<b class="red">سررسید گذشته</b>':'تا ۳ روز دیگر'} (${esc(i.due)})</div>`).join('');
+
+  $('pfBody').innerHTML=rem
+    +`<div class="grid stats">${p.ac.map(a=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div class="statlabel">${esc(a.name)}</div><button class="btn small outline" onclick="editPfAccount('${a.id}')">✏️ ویرایش</button></div><div class="statvalue">${money(pbal(a.id))}</div><div class="statfoot">موجودی پایه: ${money(a.b||0)}</div></div>`).join('')}<div class="card"><div class="statlabel">این ماه: درآمد / هزینه</div><div class="statvalue green" style="font-size:17px">${money(inc)} / ${money(exp)}</div><div class="statfoot">پس‌انداز: ${money(inc-exp)}</div></div></div>`
+    +`<div class="toolbar"><button class="btn" onclick="ptForm('inc')">＋ درآمد</button><button class="btn outline" onclick="ptForm('exp')">＋ هزینه</button><button class="btn secondary" onclick="pxForm()">انتقال بین حساب‌ها</button><button class="btn secondary" onclick="paForm()">＋ حساب جدید</button><button class="btn secondary" onclick="piForm()">＋ قسط / بدهی</button></div>`
+    +`<div class="card" style="margin-bottom:18px"><h3 class="section-title">نمودار فعالیت‌های روزمره (درآمد و هزینه روزانه ماه)</h3>${chartBarsHTML}</div>`
+    +`<h3 class="section-title">بودجه ماهانه هر دسته</h3>`
+    +tbl(['دسته','بودجه','خرج‌شده','وضعیت'],ECAT.map(c=>{
+      let b=+p.bud[c]||0,s=ex[c]||0,r=b?Math.min(100,s/b*100):0;
+      return tr(c,`<div class="unit-row"><input class="field" type="number" step="any" min="0" style="max-width:130px" value="${b?toDisplayVal(b):''}" onchange="P().bud['${c}']=parseEnteredAmountToToman(this.value,getDisplayUnit())||0;recordActivity('ویرایش بودجه دسته ${c} به '+money(P().bud['${c}']),'بودجه');save()"><span class="hint">${unitSuffix()}</span></div>`,money(s),b?`<div style="background:#eef3f0;border-radius:8px;height:10px;min-width:90px"><div style="height:10px;border-radius:8px;width:${r}%;background:${s>b?'#c94c4c':'#167a58'}"></div></div><span class="hint">${s>b?'از بودجه گذشته':fa(Math.round(r))+'٪'}</span>`:'—');
+    }).join(''))
+    +`<h3 class="section-title" style="margin-top:18px">اقساط و بدهی‌ها</h3>`
+    +tbl(['عنوان','مبلغ قسط','باقی‌مانده','سررسید بعدی','حساب','عملیات'],p.ins.map(i=>tr(esc(i.name),money(i.amt),fa(i.left)+' قسط',esc(i.due)+(DN(i.due)<T?' <span class="tag bad">گذشته</span>':''),esc(pan(i.acc)),`<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn small secondary" onclick="piPay('${i.id}')">پرداخت قسط</button><button class="btn small outline" onclick="editPi('${i.id}')">✏️ ویرایش</button></div>`)).join(''))
+    +`<h3 class="section-title" style="margin-top:18px">تراکنش‌های مالی شخصی</h3>`
+    +tbl(['کد فعالیت','تاریخ','نوع','دسته','حساب','مبلغ','شرح','عملیات'],p.tx.slice().reverse().map(t=>{
+      t.actCode=t.actCode||nextActCode();
+      return tr(`<span class="act-code">${esc(t.actCode)}</span>`,esc(t.date),{inc:'درآمد',exp:'هزینه',xfer:'انتقال'}[t.type],esc(t.cat||'—'),t.type==='xfer'?esc(pan(t.acc)+' ← '+pan(t.to)):esc(pan(t.acc)),money(t.amt),esc(t.note||''),`<button class="btn small outline" onclick="editPfTx('${t.id}')">✏️ ویرایش</button>`);
+    }).join(''));
+}
+
+const pOpt=()=>P().ac.map(a=>`<option value="${a.id}">${esc(a.name)} (${money(pbal(a.id))})</option>`).join('');
+function editPfAccount(id){
+  const a=P().ac.find(x=>x.id===id);if(!a)return;
+  openModal('ویرایش حساب شخصی',`<form onsubmit="saveEditPfAccount(event,'${id}')">
+    <div class="formgroup"><label>نام حساب</label><input class="field" name="name" value="${esc(a.name)}" required></div>
+    <div class="formgroup"><label>موجودی پایه حساب</label>${amountInputHTML('b',a.b||0,true)}</div>
+    <div class="actions"><button class="btn">ذخیره حساب</button></div>
+  </form>`);
+}
+function saveEditPfAccount(e,id){
+  e.preventDefault();let f=FD(e);const a=P().ac.find(x=>x.id===id);if(!a)return;
+  const bVal=parseEnteredAmountToToman(f.get('b'),f.get('b_unit'));
+  if(Number.isNaN(bVal)||bVal<0){alert('موجودی معتبر نیست.');return}
+  a.name=String(f.get('name')).trim();a.b=bVal;
+  const act=recordActivity(`ویرایش حساب شخصی «${a.name}» با موجودی پایه ${money(bVal)}`,'مالی شخصی');
+  save();closeModal();alert('ذخیره شد · کد فعالیت: '+act.code);
+}
+function paForm(){openModal('حساب جدید',`<form onsubmit="paSave(event)"><div class="formgroup"><label>نام (کارت، کیف پول دیجیتال، ...)</label><input class="field" name="n" required></div><div class="formgroup"><label>موجودی اولیه</label>${amountInputHTML('b',0,false)}</div><div class="actions"><button class="btn">افزودن</button></div></form>`)}
+function paSave(e){e.preventDefault();let f=FD(e);const bVal=parseEnteredAmountToToman(f.get('b'),f.get('b_unit'))||0;const name=String(f.get('n')).trim();P().ac.push({id:uid(),name,b:bVal});const act=recordActivity(`افزودن حساب شخصی «${name}»`,'مالی شخصی');closeModal();save();alert('اضافه شد · کد فعالیت: '+act.code)}
+
+function ptForm(t){openModal(t==='inc'?'ثبت درآمد':'ثبت هزینه',`<form onsubmit="ptSave(event,'${t}')"><div class="formgrid"><div class="formgroup"><label>دسته</label><select class="field" name="cat">${(t==='inc'?ICAT:ECAT).map(c=>`<option>${c}</option>`).join('')}</select></div><div class="formgroup"><label>حساب</label><select class="field" name="acc">${pOpt()}</select></div><div class="formgroup"><label>مبلغ</label>${amountInputHTML('amt',0,true)}</div><div class="formgroup"><label>تاریخ</label><input class="field" name="date" value="${today()}"></div><div class="formgroup full"><label>شرح</label><input class="field" name="note"></div></div><div class="actions"><button class="btn">ثبت</button></div></form>`)}
+function ptSave(e,t){
+  e.preventDefault();let f=FD(e),a=parseEnteredAmountToToman(f.get('amt'),f.get('amt_unit')),ac=f.get('acc'),d=String(f.get('date')).trim();
+  if(Number.isNaN(a)||a<=0){alert('مبلغ معتبر وارد کنید.');return}
+  if(!DK(d)){alert('تاریخ معتبر نیست.');return}
+  if(t==='exp'&&pbal(ac)<a){alert('موجودی حساب کافی نیست.');return}
+  const code=nextActCode(),cat=f.get('cat'),note=String(f.get('note')||'').trim();
+  P().tx.push({id:uid(),actCode:code,type:t,cat,acc:ac,amt:a,date:d,note});
+  recordActivity(`${t==='inc'?'درآمد':'هزینه'} «${cat}» به مبلغ ${money(a)}`,'مالی شخصی',code,code);
+  closeModal();save();alert('ثبت شد · کد فعالیت: '+code);
+}
+function editPfTx(id){
+  const t=P().tx.find(x=>x.id===id);if(!t)return;
+  const cats=t.type==='inc'?ICAT:ECAT;
+  openModal('ویرایش تراکنش شخصی · '+(t.actCode||t.id),`<form onsubmit="saveEditPfTx(event,'${id}')">
+    <div class="formgrid">
+      ${t.type!=='xfer'?`<div class="formgroup"><label>دسته</label><select class="field" name="cat">${cats.map(c=>`<option ${t.cat===c?'selected':''}>${c}</option>`).join('')}</select></div>`:''}
+      <div class="formgroup"><label>حساب</label><select class="field" name="acc">${P().ac.map(a=>`<option value="${a.id}" ${t.acc===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select></div>
+      <div class="formgroup"><label>مبلغ</label>${amountInputHTML('amt',t.amt||0,true)}</div>
+      <div class="formgroup"><label>تاریخ</label><input class="field" name="date" value="${esc(t.date||today())}" required></div>
+      <div class="formgroup full"><label>شرح</label><input class="field" name="note" value="${esc(t.note||'')}"></div>
+    </div>
+    <div class="actions"><button class="btn">ذخیره تغییرات تراکنش</button></div>
+  </form>`);
+}
+function saveEditPfTx(e,id){
+  e.preventDefault();let f=FD(e);const t=P().tx.find(x=>x.id===id);if(!t)return;
+  const newAmt=parseEnteredAmountToToman(f.get('amt'),f.get('amt_unit'));
+  if(Number.isNaN(newAmt)||newAmt<=0){alert('مبلغ معتبر وارد کنید.');return}
+  if(f.get('cat'))t.cat=f.get('cat');
+  t.acc=f.get('acc');t.amt=newAmt;t.date=String(f.get('date')).trim();t.note=String(f.get('note')||'').trim();
+  const code=t.actCode||nextActCode();t.actCode=code;
+  recordActivity(`ویرایش تراکنش شخصی (${code}) به مبلغ ${money(newAmt)}`,'مالی شخصی',code,code);
+  closeModal();save();alert('تراکنش ویرایش شد · کد فعالیت: '+code);
+}
+
+function pxForm(){openModal('انتقال بین حساب‌ها',`<form onsubmit="pxSave(event)"><div class="formgrid"><div class="formgroup"><label>از</label><select class="field" name="a">${pOpt()}</select></div><div class="formgroup"><label>به</label><select class="field" name="b">${pOpt()}</select></div><div class="formgroup"><label>مبلغ</label>${amountInputHTML('amt',0,true)}</div></div><div class="actions"><button class="btn">انتقال</button></div></form>`)}
+function pxSave(e){e.preventDefault();let f=FD(e),a=f.get('a'),b=f.get('b'),m=parseEnteredAmountToToman(f.get('amt'),f.get('amt_unit'));if(Number.isNaN(m)||m<=0){alert('مبلغ معتبر وارد کنید.');return}if(a===b||pbal(a)<m){alert(a===b?'مبدأ و مقصد یکی است.':'موجودی کافی نیست.');return}const code=nextActCode();P().tx.push({id:uid(),actCode:code,type:'xfer',acc:a,to:b,amt:m,date:today()});recordActivity(`انتقال بین حساب‌ها به مبلغ ${money(m)}`,'مالی شخصی',code,code);closeModal();save();alert('انتقال انجام شد · کد فعالیت: '+code)}
+
+function piForm(){openModal('قسط یا بدهی جدید',`<form onsubmit="piSave(event)"><div class="formgrid"><div class="formgroup full"><label>عنوان</label><input class="field" name="n" required></div><div class="formgroup"><label>مبلغ هر قسط</label>${amountInputHTML('amt',0,true)}</div><div class="formgroup"><label>تعداد اقساط باقی‌مانده</label><input class="field" name="left" type="number" min="1" required></div><div class="formgroup"><label>سررسید اولین قسط</label><input class="field" name="due" value="${today()}"></div><div class="formgroup"><label>پرداخت از حساب</label><select class="field" name="acc">${pOpt()}</select></div></div><div class="actions"><button class="btn">ثبت</button></div></form>`)}
+function piSave(e){e.preventDefault();let f=FD(e),d=String(f.get('due')).trim(),amtVal=parseEnteredAmountToToman(f.get('amt'),f.get('amt_unit'));if(Number.isNaN(amtVal)||amtVal<=0){alert('مبلغ قسط معتبر نیست.');return}if(!DK(d)){alert('تاریخ معتبر نیست.');return}const name=String(f.get('n')).trim();P().ins.push({id:uid(),name,amt:amtVal,left:+f.get('left'),due:d,acc:f.get('acc')});const act=recordActivity(`ثبت قسط «${name}» به مبلغ ${money(amtVal)}`,'اقساط');closeModal();save();alert('قسط ثبت شد · کد فعالیت: '+act.code)}
+function editPi(id){
+  const i=P().ins.find(x=>x.id===id);if(!i)return;
+  openModal('ویرایش قسط / بدهی',`<form onsubmit="saveEditPi(event,'${id}')"><div class="formgrid"><div class="formgroup full"><label>عنوان</label><input class="field" name="n" value="${esc(i.name)}" required></div><div class="formgroup"><label>مبلغ هر قسط</label>${amountInputHTML('amt',i.amt||0,true)}</div><div class="formgroup"><label>تعداد اقساط باقی‌مانده</label><input class="field" name="left" type="number" min="1" value="${i.left||1}" required></div><div class="formgroup"><label>سررسید بعدی</label><input class="field" name="due" value="${esc(i.due||today())}" required></div><div class="formgroup"><label>پرداخت از حساب</label><select class="field" name="acc">${P().ac.map(a=>`<option value="${a.id}" ${i.acc===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select></div></div><div class="actions"><button class="btn">ذخیره تغییرات قسط</button></div></form>`);
+}
+function saveEditPi(e,id){
+  e.preventDefault();let f=FD(e);const i=P().ins.find(x=>x.id===id);if(!i)return;
+  const amtVal=parseEnteredAmountToToman(f.get('amt'),f.get('amt_unit'));
+  if(Number.isNaN(amtVal)||amtVal<=0){alert('مبلغ معتبر نیست.');return}
+  i.name=String(f.get('n')).trim();i.amt=amtVal;i.left=+f.get('left');i.due=String(f.get('due')).trim();i.acc=f.get('acc');
+  const act=recordActivity(`ویرایش قسط «${i.name}» (${money(amtVal)})`,'اقساط');
+  closeModal();save();alert('قسط ویرایش شد · کد فعالیت: '+act.code);
+}
+function piPay(id){let p=P(),i=p.ins.find(x=>x.id===id);if(!i)return;if(pbal(i.acc)<i.amt){alert('موجودی حساب «'+pan(i.acc)+'» کافی نیست.');return}const code=nextActCode();p.tx.push({id:uid(),actCode:code,type:'exp',cat:'اقساط',acc:i.acc,amt:i.amt,date:today(),note:'قسط '+i.name});recordActivity(`پرداخت قسط «${i.name}» به مبلغ ${money(i.amt)}`,'اقساط',code,code);i.left--;let a=normalizeJalaliDate(i.due);if(a){a[1]++;if(a[1]>12){a[1]=1;a[0]++}a[2]=Math.min(a[2],a[1]<=6?31:29);i.due=a.join('/');}if(i.left<=0)p.ins=p.ins.filter(x=>x.id!==id);save()}
+
+/* ===== دستیار هوشمند و سطح‌بندی ===== */
+const FD=e=>e.fd||new FormData(e['target']),callForm=(fn,o,...r)=>fn({preventDefault(){},fd:{get:k=>o[k]}},...r);
+function canAccessPage(id){const p=currentUser?.plan||'simple',M={daily:['chat','personal'],simple:['dashboard','chat','customers','debts','cash','invoices','reports','personal'],advanced:['dashboard','chat','customers','debts','cash','invoices','reports','personal','advanced']};return currentUser?.role==='mother'||p==='full'||(M[p]||M.simple).includes(id)}
+const tabOK=k=>currentUser?.role==='mother'||currentUser?.plan==='full'||!['payroll','fx'].includes(k);
+let LV=null,cv=null;const LVN={d:'روزمره (مالی شخصی)',s:'ساده (مغازه / کسب‌وکار کوچک)',o:'سازمانی (شرکت)'},PLV={daily:'d',simple:'s',advanced:'o'};
+const en=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٬/g,',').replace(/٫/g,'.');
+function amt(s){s=en(s).replace(/\d+\/\d+\/\d+/g,' ').replace(/[\d.]+\s*(?:درصد|%|٪)/g,' ');let m=s.match(/(\d[\d,]*(?:\.\d+)?)\s*(میلیارد|میلیون|هزار)?/);if(!m)return null;let v=parseFloat(m[1].replace(/,/g,''))*({'میلیارد':1e9,'میلیون':1e6,'هزار':1e3}[m[2]]||1);return/^\s*ریال/.test(s.slice(m.index+m[0].length))?Math.round(v/10):Math.round(v)}
+const findParty=t=>db.parties.filter(p=>t.includes(p.name)).sort((a,b)=>b.name.length-a.name.length)[0];
+const ex=s=>{let t=en(s),m=t.match(/([\d.]+)\s*(?:درصد|%|٪)/);return{t,a:amt(t),p:findParty(t),tax:m?m[1]:null,pay:/چک/.test(t)?'چک':/نسیه|قرض|بعداً|بعدا|اعتباری/.test(t)?'نسیه':/کارت|بانک|واریز|پوز/.test(t)?'بانک':/نقد/.test(t)?'نقدی':null,acct:/بانک|کارت|واریز/.test(t)?'بانک':/صندوق|نقد/.test(t)?'صندوق':null,cat:Object.keys(EXPCODE).find(k=>t.includes(k))||(/قبض|برق|گاز|شارژ/.test(t)?'آب و برق':/غذا|نان|ناهار|خرید/.test(t)?'خرید روزانه':null)}};
+const cs=ty=>{flows[ty].steps=flows[ty].steps.filter(k=>!['taxRate','discountAmount','checkno','bankname','duedate'].includes(k))};
+const pre=k=>k==='party'?answers.partyId!==undefined:answers[k]!==undefined;
+function fl(ty,x,o={}){flow=ty;cs(ty);step=0;answers=Object.assign({date:today()},o);if(x.a)answers.amount=String(x.a);if(x.p){answers.partyId=x.p.id;answers.partyName=x.p.name}if(x.pay&&ty==='invoice')answers.payment=x.pay;if(x.acct&&ty!=='invoice')answers.account=x.acct;if(ty==='expense'&&x.cat)answers.category=x.cat;if(ty==='invoice'){answers.description=answers.description??'';if(x.tax!=null){answers.tax=['0','10'].includes(x.tax)?x.tax:'custom';if(answers.tax==='custom')answers.taxRate=x.tax}if(!/تخفیف/.test(x.t))answers.discount='no';if(answers.type==='فروش')answers.stock=''}showPage('chat');$('answerArea').innerHTML='';ask()}
+function fillStep(key,s){let t=en(s),n;if(key==='party'){let q=findParty(t);if(q){answer('party',q.id,q.name);return true}return false}if(['amount','discountAmount'].includes(key)){n=amt(t);if(n==null)return false;answer(key,String(n),s);return true}if(key==='tax'||key==='taxRate'){let m=t.match(/([\d.]+)\s*(?:درصد|%|٪)?/),no=/بدون|نه|ندار|صفر|معاف/.test(t);if(no){answer(key,'0',s);return true}if(!m)return false;if(key==='taxRate'){answer(key,m[1],s);return true}answer('tax',['0','10'].includes(m[1])?m[1]:'custom',s);if(answers.tax==='custom')answers.taxRate=m[1];return true}if(key==='payment'){let p=ex(t).pay;if(!p)return false;answer(key,p,s);return true}if(key==='discount'){let y=/بله|دارد|آره|دار/.test(t),no=/نه|خیر|ندارد/.test(t);if(!y&&!no)return false;answer(key,y?'yes':'no',s);return true}if(key==='stock'){answer(key,/انبار/.test(t)?'انبار':'هزینه',s);return true}if(key==='account'){let a=ex(t).acct;if(!a)return false;answer(key,a,s);return true}if(key==='type'){let v=/فروش|فروختم/.test(t)?'فروش':/خرید|خریدم/.test(t)?'خرید':null;if(!v)return false;answer(key,v,s);return true}answer(key,s.trim(),s);return true}
+
+const pk=a=>v=>a.find(o=>v.includes(o)||o.includes(v.trim()))||null,acN=v=>{let c=P().ac;return(c.find(a=>v.includes(a.name))||(/نقد/.test(v)?c.find(a=>/نقد/.test(a.name)):/کارت|بانک/.test(v)?c.find(a=>/کارت|بانک/.test(a.name)):null)||{}).id||null};
+const slAmt=q=>({k:'amt',q,p:v=>amt(v)}),slAcct=()=>({k:'acct',q:'از/به کدام حساب؟',o:[db.cash.drawerName||'صندوق',db.cash.bankName||'بانک'],p:v=>ex(v).acct==='بانک'?'bank':ex(v).acct==='صندوق'?'drawer':null}),slPa=(q)=>({k:'pa',q,o:P().ac.map(a=>a.name),p:acN}),slParty=q=>({k:'pid',q,o:db.parties.slice(0,8).map(p=>p.name),p:v=>{let q=findParty(v);if(q)return q.id;if(v.trim().length>1){let n={id:uid(),name:v.trim(),phone:'',type:cv.a.kind==='pay'?'supplier':'customer',due:0,paid:0};db.parties.push(n);return n.id}}}),txt=(k,q)=>({k,q,p:v=>v.trim()||null}),dat=(k,q)=>({k,q,o:['امروز'],p:v=>/امروز|نمی‌?دانم/.test(v)?today():v.trim()});
+const CE=[['سرمایه‌گذاری (آورده نقدی)','in','3100',/سرمایه|آورده/],['برداشت شخصی','out','3100',/برداشت/],['پرداخت قسط وام','out','2500',/قسط/],['دریافت وام','in','2500',/وام/],['مالیات ارزش افزوده','out','2300',/ارزش افزوده|vat/i],['مالیات بر حقوق','out','2420',/مالیات.*حقوق|حقوق.*مالیات/],['مالیات عملکرد / سایر مالیات‌ها','out','6900',/مالیات/],['حق بیمه','out','2410',/بیمه/]];
+const ceP=v=>CE.find(c=>c[3].test(v))||(v.trim().length>1?[v.trim(),'out','6500',/./]:null);
+const DEFS={
+chq:{s:[{k:'kind',q:'چک دریافتی است یا پرداختی؟',o:['دریافتی از مشتری','پرداختی به تأمین‌کننده'],p:v=>/پرداخت|دادم|تأمین|فروشنده/.test(v)?'pay':/دریافت|گرفتم|مشتری/.test(v)?'recv':null},slParty('طرف‌حساب کیست؟'),txt('no','شماره چک؟'),txt('bank','نام بانک؟'),slAmt('مبلغ چک؟'),dat('due','تاریخ سررسید؟')],run:a=>{let n=A().chq.length;callForm(chqSave,{kind:a.kind,pid:a.pid,no:a.no,bank:a.bank,amt:a.amt,amt_unit:'toman',due:a.due});return A().chq.length>n?'✓ چک ثبت شد.':'⚠️ ثبت نشد.'}},
+ce:{s:[{k:'ce',q:'کدام مورد؟',o:CE.map(c=>c[0]),p:ceP},slAmt('مبلغ؟'),slAcct()],run:a=>{let[l,d,cp]=a.ce,ac=a.acct,c=A();[['2500','وام دریافتی','L'],['6900','هزینه مالیات و عوارض','X']].forEach(z=>{if(!c.coa.some(x=>x[0]===z[0]))c.coa.push(z)});if(d==='out'&&db.cash[ac]<a.amt)return'⚠️ موجودی کافی نیست.';const code=nextActCode();db.cash[ac]+=d==='in'?a.amt:-a.amt;db.movements.push({id:uid(),actCode:code,date:today(),note:l,account:ac,amount:a.amt,kind:d==='in'?'ورود':'خروج',cp});recordActivity('ثبت '+l+' به مبلغ '+money(a.amt),'عملیات مالی',code,code);return'✓ «'+l+'» با کد '+code+' ثبت شد.'}},
+pay:{s:[txt('mo','حقوق کدام ماه؟ (مثلاً آذر ۱۴۰۵)')],run:a=>{let n=A().pay.length;if(!A().emp.length)return'⚠️ ابتدا پرسنل را در تب «حقوق و دستمزد» تعریف کنید.';runPay(a.mo);return A().pay.length>n?'✓ حقوق محاسبه و سند شد.':'⚠️ ثبت نشد.'}},
+ast:{s:[txt('name','چه دارایی خریدید؟'),slAmt('قیمت خرید؟'),{k:'life',q:'چند سال عمر مفید دارد؟',p:v=>amt(v)},{k:'ac',q:'چطور پرداخت شد؟',o:['صندوق','بانک','نسیه'],p:v=>/نسیه|قسط|بعد/.test(v)?'2100':/بانک|کارت/.test(v)?'bank':/صندوق|نقد/.test(v)?'drawer':null}],run:a=>{let n=A().assets.length;callForm(assetSave,{name:a.name,cost:a.amt,cost_unit:'toman',salv:0,salv_unit:'toman',life:a.life,method:'sl',date:today(),acct:a.ac==='bank'?'bank':a.ac==='drawer'?'drawer':a.ac});return A().assets.length>n?'✓ دارایی ثبت شد.':'⚠️ ثبت نشد.'}},
+fx:{s:[{k:'kind',q:'فروش ارزی بوده یا خرید/هزینه؟',o:['فروش ارزی','خرید / هزینه ارزی'],p:v=>/فروش|طلب/.test(v)?'recv':/خرید|هزینه|بدهی/.test(v)?'pay':null},{k:'ccy',q:'کدام ارز؟',o:['USD دلار','EUR یورو'],p:v=>/دلار|usd/i.test(v)?'USD':/یورو|eur/i.test(v)?'EUR':null},slAmt('چند واحد ارز؟'),{k:'r',q:'نرخ هر واحد به تومان؟',p:v=>amt(v)},txt('party','طرف‌حساب؟')],run:a=>{let n=A().fx.length;callForm(fxSave,{kind:a.kind,ccy:a.ccy,amt:a.amt,r:a.r,r_unit:'toman',party:a.party,date:today()});return A().fx.length>n?'✓ ثبت شد.':'⚠️ ثبت نشد.'}},
+cnt:{s:[slAmt('الان چقدر پول نقد در صندوق شمارش کردید؟')],run:a=>{cashCount(a.amt);return'✓ صندوق با شمارش شما تطبیق داده شد.'}},
+xf:{s:[{k:'d',q:'جهت انتقال؟',o:['از صندوق به بانک','از بانک به صندوق'],p:v=>/صندوق.*بانک|به بانک/.test(v)?'db':/بانک.*صندوق|به صندوق/.test(v)?'bd':null},slAmt('مبلغ؟')],run:a=>{let b=db.movements.length;callForm(xferSave,{d:a.d,a:a.amt,a_unit:'toman'});return db.movements.length>b?'✓ انتقال انجام شد.':'⚠️ انجام نشد.'}},
+dinc:{s:[{k:'cat',q:'این درآمد از کجاست؟',o:ICAT,p:v=>pk(ICAT)(v)||v.trim()},slAmt('چقدر؟'),slPa('به کدام حساب واریز شد؟')],run:a=>{let n=P().tx.length;callForm(ptSave,{cat:a.cat,acc:a.pa,amt:a.amt,amt_unit:'toman',date:today(),note:''},'inc');return P().tx.length>n?'✓ درآمد ثبت شد.':'⚠️ ثبت نشد.'}},
+dexp:{s:[{k:'cat',q:'بابت چه چیزی؟',o:ECAT,p:v=>pk(ECAT)(v)||(/غذا|نان|سوپر|رستوران|میوه/.test(v)?'خوراک':/بنزین|تاکسی|اسنپ|مترو|ماشین/.test(v)?'حمل‌ونقل':/اجاره|قبض|برق|گاز|شارژ/.test(v)?'مسکن':v.trim()||null)},slAmt('چقدر؟'),slPa('از کدام حساب پرداخت شد؟')],run:a=>{let n=P().tx.length;callForm(ptSave,{cat:a.cat,acc:a.pa,amt:a.amt,amt_unit:'toman',date:today(),note:''},'exp');return P().tx.length>n?'✓ هزینه ثبت شد.':'⚠️ ثبت نشد.'}},
+dxf:{s:[slPa('از کدام حساب؟'),{k:'pb',q:'به کدام حساب؟',o:P().ac.map(a=>a.name),p:acN},slAmt('چقدر؟')],run:a=>{let n=P().tx.length;callForm(pxSave,{a:a.pa,b:a.pb,amt:a.amt,amt_unit:'toman'});return P().tx.length>n?'✓ انتقال انجام شد.':'⚠️ انجام نشد.'}},
+dins:{s:[txt('n','عنوان قسط یا بدهی؟'),slAmt('مبلغ هر قسط؟'),{k:'left',q:'چند قسط مانده؟',p:v=>amt(v)},dat('due','سررسید قسط بعدی؟'),slPa('از کدام حساب پرداخت می‌شود؟')],run:a=>{let n=P().ins.length;callForm(piSave,{n:a.n,amt:a.amt,amt_unit:'toman',left:a.left,due:a.due,acc:a.pa});return P().ins.length>n?'✓ ثبت شد.':'⚠️ ثبت نشد.'}}
+};
+
+function sv(k,pre={}){let d=DEFS[k];d.s.forEach(s=>{if(s.k==='pa'||s.k==='pb')s.o=P().ac.map(a=>a.name)});cv={d,a:Object.assign({},pre)};svNext()}
+function cvConfirm(){let a=cv.a,L=Object.entries(a).map(([k,v])=>Array.isArray(v)?v[0]:k==='pid'?(db.parties.find(p=>p.id===v)||{}).name:k==='amt'?money(v):k==='acct'?(v==='bank'?'بانک':'صندوق'):String(v)).filter(Boolean).join(' · ');bot('بررسی نهایی: '+L+' — ثبت کنم؟');$('answerArea').innerHTML='<div class="answer-card"><div class="choices"><button class="choice" id="cvY">✓ بله، ثبت کن</button><button class="choice" id="cvN">✗ لغو</button></div></div>';$('cvY').onclick=()=>{user('بله');cv.ok=1;svNext()};$('cvN').onclick=()=>{user('لغو');resetChat()}}
+function svNext(){let d=cv.d,i=d.s.findIndex(s=>cv.a[s.k]===undefined);if(i<0&&!cv.ok){cvConfirm();return}if(i<0){let a=cv.a;cv=null;let r=d.run(a);bot(r);$('answerArea').innerHTML='<div class="answer-card"><button class="btn secondary" onclick="resetChat()">کار دیگری دارم</button></div>';save();return}let s=d.s[i];bot(s.q);let ar=$('answerArea');ar.innerHTML='<div class="answer-card"><label>'+esc(s.q)+'</label>'+(s.o?'<div class="choices">'+s.o.map(o=>`<button class="choice">${esc(o)}</button>`).join('')+'</div>':'')+'<div class="hint">می‌توانید پاسخ را بنویسید هم؛ برای انصراف بنویسید «لغو».</div></div>';ar.querySelectorAll('.choice').forEach(b=>b.onclick=()=>svSet(b.textContent))}
+function svSet(v){let d=cv.d,s=d.s.find(x=>cv.a[x.k]===undefined),x=s.p?s.p(en(v)===v?v:v):v;if(x==null||x===false){bot('متوجه نشدم؛ دوباره بنویسید یا یکی از گزینه‌ها را بزنید.');return}user(v);cv.a[s.k]=x;svNext()}
+const sx=(k,x,m={})=>sv(k,Object.fromEntries(Object.entries({amt:x.a,acct:x.acct==='بانک'?'bank':x.acct==='صندوق'?'drawer':null,pid:x.p?.id,...m}).filter(([,v])=>v!=null)));
+function plm(f,t){let B=bal(f,t),r=0,x=0;A().coa.forEach(c=>{let b=B[c[0]];if(b){if(c[2]==='R')r+=nat(c[0],b);if(c[2]==='X')x+=nat(c[0],b)}});return[r,x]}
+
+function qa(t){
+  let n=normalizeJalaliDate(today()),mo=DK(n[0]+'/'+n[1]+'/1'),yr=DK(n[0]+'/1/1'),to=DK(n.join('/')),y=/سال/.test(t),dt=y?yr:mo,pn=y?'امسال':'این ماه';
+  if(LV==='d'){let p=P(),mt=p.tx.filter(x=>ym(x.date)===ym(today())),i=mt.filter(x=>x.type==='inc').reduce((s,x)=>s+(+x.amt||0),0),e=mt.filter(x=>x.type==='exp').reduce((s,x)=>s+(+x.amt||0),0);return'موجودی حساب‌ها: '+p.ac.map(a=>a.name+' '+money(pbal(a.id))).join('، ')+`. این ماه ${money(i)} درآمد و ${money(e)} هزینه داشتید (پس‌انداز ${money(i-e)}).`}
+  let[r,x]=plm(dt,to),rec=db.parties.filter(p=>p.type!=='supplier').reduce((s,p)=>s+Math.max(0,(+p.due||0)-(+p.paid||0)),0),pay=db.parties.filter(p=>p.type!=='customer').reduce((s,p)=>s+Math.max(0,(+p.due||0)-(+p.paid||0)),0);
+  if(/سود|زیان|درآمد|فروش/.test(t))return`${pn}: درآمد (فروش خالص) ${money(r)}، هزینه‌ها و بهای تمام‌شده ${money(x)}، ${r-x>=0?'سود':'زیان'} ${money(Math.abs(r-x))}.`;
+  if(/بدهکار|بدهی|بدهکارم/.test(t))return`به تأمین‌کنندگان ${money(pay)} بدهکارید.`;
+  if(/طلب|مشتری/.test(t))return`مشتری‌ها ${money(rec)} به شما بدهکارند.`;
+  return`موجودی ${esc(db.cash.drawerName||'صندوق')} ${money(db.cash.drawer)} و ${esc(db.cash.bankName||'بانک')} ${money(db.cash.bank)}. طلب از مشتریان ${money(rec)}، بدهی به تأمین‌کنندگان ${money(pay)}.`;
+}
+
+const ITS=[
+{id:'q',lv:'dso',t:'📊 وضعیت و گزارش',kw:/چقدر|چنده|چند|نشون|گزارش|وضعیت|موجودی|[؟?]/,go:t=>{bot(qa(en(t)));menu()}},
+{id:'chq',lv:'so',t:'🧾 ثبت چک',kw:/چک/,go:(t,x)=>sx('chq',x,x.t?{kind:/دادم|پرداخت/.test(x.t)?'pay':/گرفتم|دریافت/.test(x.t)?'recv':undefined}:{})},
+{id:'pay',lv:'o',t:'👥 حقوق ماه',kw:/حقوق (ماه|پرسنل|کارکنان|کارمند)/,go:()=>sv('pay')},
+{id:'ast',lv:'o',t:'🏭 خرید دارایی ثابت',kw:/دارایی|ماشین|خودرو|لپ.?تاپ|کامپیوتر|دستگاه/,go:(t,x)=>sx('ast',x,{})},
+{id:'fx',lv:'o',t:'💵 تراکنش ارزی',kw:/دلار|یورو|ارزی/,go:(t,x)=>sx('fx',x,{})},
+{id:'ce',lv:'so',t:'🏦 سرمایه / وام / مالیات / بیمه',kw:{test:t=>/سرمایه|برداشت|وام|مالیات|بیمه|آورده/.test(t)&&!/فروختم|فروش|خریدم|فاکتور|درصد/.test(t)},go:(t,x)=>{let c=x.t&&CE.find(c=>c[3].test(x.t));sx('ce',x,c?{ce:c}:{})}},
+{id:'cnt',lv:'so',t:'💰 شمارش صندوق',kw:/شمارش|کسری صندوق/,go:(t,x)=>sx('cnt',x)},
+{id:'xf',lv:'so',t:'🔁 انتقال صندوق ↔ بانک',kw:/انتقال|منتقل|جابجا/,go:(t,x)=>sx('xf',x,{})},
+{id:'sale',lv:'so',t:'🧾 فروش',kw:/فروختم|فروش|فاکتور فروش/,go:(t,x)=>fl('invoice',x,{type:'فروش'})},
+{id:'buy',lv:'so',t:'🛒 خرید',kw:/خریدم|خرید|فاکتور خرید/,go:(t,x)=>fl('invoice',x,{type:'خرید'})},
+{id:'rec',lv:'so',t:'📥 دریافت از مشتری',kw:/گرفتم|دریافت|وصول|پول داد|واریز کرد/,go:(t,x)=>fl('receive',x)},
+{id:'pay2',lv:'so',t:'📤 پرداخت به فروشنده',kw:/دادم|پرداخت|تسویه/,go:(t,x)=>fl('pay',x)},
+{id:'exp',lv:'so',t:'💸 هزینه',kw:/هزینه|اجاره|قبض|برق|آب|خرج|شارژ/,go:(t,x)=>fl('expense',x)},
+{id:'dxf',lv:'d',t:'🔁 انتقال بین حساب‌ها',kw:/انتقال|منتقل|جابجا/,go:(t,x)=>sv('dxf',x.a?{amt:x.a}:{})},
+{id:'dins',lv:'d',t:'⏰ قسط / بدهی جدید',kw:/قسط|وام|بدهی/,go:(t,x)=>sv('dins',x.a?{amt:x.a}:{})},
+{id:'dinc',lv:'d',t:'📥 ثبت درآمد',kw:/درآمد|حقوق|گرفتم|دریافت|واریز/,go:(t,x)=>sv('dinc',x.a?{amt:x.a}:{})},
+{id:'dexp',lv:'d',t:'💸 ثبت هزینه',kw:/هزینه|خرج|خریدم|خرید|دادم|پرداخت|قبض|اجاره|بنزین|غذا/,go:(t,x)=>sv('dexp',x.a?{amt:x.a}:{})},
+];
+const MENU={d:['dinc','dexp','dxf','dins','q'],s:['sale','buy','rec','pay2','exp','chq','cnt','q'],o:['sale','buy','rec','pay2','exp','chq','ce','pay','ast','fx','xf','q']};
+function menu(){let it=MENU[LV].map(i=>ITS.find(x=>x.id===i));choiceCard(it.map(i=>({t:i.t,v:i.id})).concat(PLV[currentUser?.plan]?[]:[{t:'↩ تغییر سطح',v:'__lv'}]),v=>{if(v==='__lv'){resetChat();return}let i=ITS.find(x=>x.id===v);user(i.t);i.go('',{t:''})})}
+function resetChat(){$('chatWindow').innerHTML='';$('answerArea').innerHTML='';flow=null;cv=null;answers={};LV=PLV[currentUser?.plan]||null;if(LV){bot('سلام! هر اتفاقی که افتاده را به زبان ساده بنویسید یا از گزینه‌ها انتخاب کنید.');menu()}else{bot('سلام! قبل از شروع بگویید کارتان در چه سطحی است؟');choiceCard([{t:LVN.d,v:'d'},{t:LVN.s,v:'s'},{t:LVN.o,v:'o'}],v=>{LV=v;user(LVN[v]);bot('عالیه! چه اتفاقی افتاده؟');menu()})}}
+parseFreeText=function(){let el=$('freeText'),s=el.value.trim();if(!s)return;el.value='';user(s);let t=en(s);if(/^(لغو|انصراف|شروع مجدد)/.test(t)){resetChat();return}if(cv&&cv.d.s.every(x=>cv.a[x.k]!==undefined)){if(/^(بله|آره|ثبت|باشه|اوکی|تایید|تأیید)/.test(t)){user(s);cv.ok=1;svNext()}else resetChat();return}if(cv){if(/[؟?]|چقدر|چنده/.test(t)){bot(qa(t));svNext();return}svSet(s);return}if(!LV){bot('لطفاً اول یکی از سطح‌های بالا را انتخاب کنید.');return}if(flow&&flows[flow]){let k=flows[flow].steps[step];if(k&&fillStep(k,s))return}let x=ex(s),it=ITS.find(i=>i.lv.includes(LV)&&i.kw.test(t));if(!it){bot('متوجه نشدم. مثلاً بنویسید: «فروش ۲ میلیون به امیر نقدی» یا «موجودی صندوق چقدره؟».');return}it.go(s,x)}
+
+initAuth();
+</script>
+</body>
+</html>
